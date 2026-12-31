@@ -167,8 +167,9 @@ export default function SYBANOApp({forceDemo=false}:{forceDemo?:boolean}={}) {
     try{const m=JSON.parse(window.localStorage.getItem("blumbook-muted")||"[]");if(Array.isArray(m))setMutedAuthors(m.filter(x=>typeof x==="string"));}catch{}
     try{const b=JSON.parse(window.localStorage.getItem("blumbook-hidden-accounts")||"[]");if(Array.isArray(b))setBlockedAuthors(b.filter(x=>typeof x==="string"));}catch{}
     try{const a=JSON.parse(window.localStorage.getItem("blumbook-profile-alerts")||"[]");if(Array.isArray(a))setProfileAlerts(a.filter(x=>typeof x==="string"));}catch{}
-    // SYBANO now opens in the clean light appearance by default.
-    setTheme("light");
+    // Restore the saved black-and-white appearance; default to Light on first use.
+    const savedTheme = window.localStorage.getItem("blumbook-theme");
+    setTheme(savedTheme === "dark" ? "dark" : "light");
     const savedPrefs = window.localStorage.getItem("blumbook-notification-prefs");
     if (savedPrefs) { try { const p = JSON.parse(savedPrefs); setNotifyPrefs({likes:p.likes!==false,follows:p.follows!==false,replies:p.replies!==false}); } catch {} }
     setCompactText(window.localStorage.getItem("blumbook-compact-text") === "true");
