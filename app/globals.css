@@ -3343,3 +3343,75 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   .full-profile-name h2 {font-size:19px!important;}
   .post-actions {font-size:11px!important;}
 }
+
+
+/* SYBANO brand accent: X-inspired blue on black/white foundations */
+:root,
+:root[data-theme="dark"],
+:root[data-theme="light"] {
+  --brand:#1D9BF0;
+  --brand-bright:#1D9BF0;
+  --brand-strong:#1A8CD8;
+  --brand-soft:rgba(29,155,240,.14);
+  --brand-on:#ffffff;
+  --verified:#1D9BF0;
+  --premium:#1D9BF0;
+}
+:root[data-theme="light"] { --brand-soft:rgba(29,155,240,.10); }
+:root[data-theme="dark"] { --brand-soft:rgba(29,155,240,.16); }
+
+/* Primary actions and selected states */
+:root[data-theme] .primary-btn,
+:root[data-theme] .side-post,
+:root[data-theme] .floating-compose,
+:root[data-theme] .follow-btn,
+:root[data-theme] .chat-send button,
+:root[data-theme] .ai-generate,
+:root[data-theme] .live-create,
+:root[data-theme] .schedule-form button,
+:root[data-theme] .opp-form button,
+:root[data-theme] .studio-panel-head button,
+:root[data-theme] .profile-follow-primary {
+  background:#1D9BF0!important;
+  color:#ffffff!important;
+  border-color:#1D9BF0!important;
+  box-shadow:none!important;
+}
+:root[data-theme] .primary-btn:hover,
+:root[data-theme] .side-post:hover,
+:root[data-theme] .floating-compose:hover,
+:root[data-theme] .follow-btn:hover,
+:root[data-theme] .chat-send button:hover,
+:root[data-theme] .ai-generate:hover,
+:root[data-theme] .live-create:hover,
+:root[data-theme] .profile-follow-primary:hover {
+  background:#1A8CD8!important;
+  border-color:#1A8CD8!important;
+}
+:root[data-theme] .feed-tabs button.selected:after,
+:root[data-theme] .full-profile-tabs button.selected:after {
+  background:#1D9BF0!important;
+}
+:root[data-theme] .side-link.active,
+:root[data-theme] .mobile-bottom button.active,
+:root[data-theme] .post-actions>button:hover,
+:root[data-theme] .post-actions .bookmarked,
+:root[data-theme] .verified,
+:root[data-theme] .notification-pip,
+:root[data-theme] .icon-button.active {
+  color:#1D9BF0!important;
+}
+:root[data-theme] .notification-pip { background:#1D9BF0!important; }
+:root[data-theme] .opp-filters button.active,
+:root[data-theme] .notify-filters button.selected,
+:root[data-theme] .ai-tabs button.active,
+:root[data-theme] .bloom-kinds button.active {
+  background:#1D9BF0!important;
+  color:#ffffff!important;
+  border-color:#1D9BF0!important;
+}
+:root[data-theme] button:focus-visible,
+:root[data-theme] input:focus-visible,
+:root[data-theme] textarea:focus-visible {
+  outline-color:#1D9BF0!important;
+}
