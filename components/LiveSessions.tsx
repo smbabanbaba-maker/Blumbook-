@@ -59,6 +59,6 @@ export default function LiveSessions({userId,profiles,onSignIn,launchCreate=0}:{
   {item.status==="live"&&item.broadcast_url&&<a href={item.broadcast_url} target="_blank" rel="noopener noreferrer">Join broadcast <ExternalLink size={15}/></a>}
  </div>
  {editing===item.id&&<div className="live-start-box"><input type="url" placeholder="HTTPS streaming link" value={editUrl||item.broadcast_url||""} onChange={e=>setEditUrl(e.target.value)}/><button onClick={()=>void update(item,"live")}>Publish live link</button><button onClick={()=>{setEditing(null);setEditUrl("");}}>Cancel</button></div>}
- </article>):<div className="live-empty"><Radio size={34}/><h3>Nothing scheduled yet</h3><p>Host the first conversation on Blumbook.</p></div>}
+ </article>):<div className="live-empty"><Radio size={34}/><h3>Nothing scheduled yet</h3><p>Host the first conversation on SYBANO.</p></div>}
  </section>;
 }
