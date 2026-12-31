@@ -7,8 +7,8 @@ type Draft={id:string;body:string;planned_date?:string};
 export default function CreatorStudioPlus({posts,me,onCompose,draftsOnly=false}:{posts:Post[];me:Profile;onCompose:(text?:string)=>void;draftsOnly?:boolean}){
  const mine=posts.filter(p=>p.author_id===me.id);
  const [drafts,setDrafts]=useState<Draft[]>([]),[text,setText]=useState(""),[writing,setWriting]=useState(false);
- useEffect(()=>{try{const arr=JSON.parse(localStorage.getItem("sybano-drafts-"+me.id)||"[]");if(Array.isArray(arr))setDrafts(arr);}catch{}},[me.id]);
- const store=(items:Draft[])=>{setDrafts(items);try{localStorage.setItem("sybano-drafts-"+me.id,JSON.stringify(items));}catch{}};
+ useEffect(()=>{try{const arr=JSON.parse(localStorage.getItem("blumbook-drafts-"+me.id)||"[]");if(Array.isArray(arr))setDrafts(arr);}catch{}},[me.id]);
+ const store=(items:Draft[])=>{setDrafts(items);try{localStorage.setItem("blumbook-drafts-"+me.id,JSON.stringify(items));}catch{}};
  const metrics=[["Posts",mine.length],["Likes",mine.reduce((n,p)=>n+p.likes,0)],["Replies",mine.reduce((n,p)=>n+p.replies,0)],["Reposts",mine.reduce((n,p)=>n+p.reposts,0)]] as const;
  const days=Array.from({length:7},(_,i)=>{const start=new Date();start.setHours(0,0,0,0);start.setDate(start.getDate()-(6-i));return{label:start.toLocaleDateString("en",{weekday:"short"}),count:mine.filter(p=>new Date(p.created_at).getTime()>=start.getTime()&&new Date(p.created_at).getTime()<start.getTime()+86400000).length};});
  function save(e:FormEvent){e.preventDefault();if(!text.trim())return;store([{id:"d-"+Date.now(),body:text.trim()},...drafts]);setText("");setWriting(false);}
