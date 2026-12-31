@@ -3557,3 +3557,115 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
     letter-spacing:.2px;
   }
 }
+
+
+/* SYBANO TECH EDITION — futuristic drawer treatment inspired by the approved concept.
+   Keeps existing navigation, labels, actions and account data unchanged. */
+@media (max-width:700px) {
+  :root[data-theme="dark"] .simple-drawer-shell {
+    background:
+      radial-gradient(ellipse at 88% 4%,rgba(29,155,240,.10),transparent 34%),
+      linear-gradient(180deg,#05090e 0%,#020406 100%)!important;
+    border-right:1px solid rgba(29,155,240,.18)!important;
+  }
+  :root[data-theme="dark"] .simple-drawer-header {
+    background:rgba(4,9,14,.94)!important;
+    border-bottom:1px solid rgba(29,155,240,.20)!important;
+    box-shadow:0 8px 26px rgba(0,0,0,.34)!important;
+  }
+  :root[data-theme="dark"] .simple-drawer-brand {
+    color:#f5faff!important;text-shadow:0 0 20px rgba(29,155,240,.12);
+  }
+  :root[data-theme="dark"] .simple-drawer-brand img {
+    filter:drop-shadow(0 0 9px rgba(29,155,240,.25));
+  }
+  :root[data-theme="dark"] .simple-drawer-close {
+    background:linear-gradient(145deg,#101b26,#080d13)!important;
+    border-color:#263746!important;
+    box-shadow:inset 0 1px rgba(255,255,255,.05),0 5px 15px rgba(0,0,0,.28);
+  }
+  :root[data-theme="dark"] .simple-drawer-account {
+    position:relative;overflow:hidden;
+    background:linear-gradient(135deg,rgba(12,23,33,.98),rgba(5,12,19,.98))!important;
+    border:1px solid rgba(29,155,240,.28)!important;
+    box-shadow:inset 0 1px rgba(255,255,255,.045),0 12px 30px rgba(0,0,0,.28),0 0 24px rgba(29,155,240,.055)!important;
+  }
+  :root[data-theme="dark"] .simple-drawer-account:after {
+    content:"";position:absolute;right:-35px;bottom:-58px;width:190px;height:105px;
+    background:linear-gradient(135deg,rgba(29,155,240,.02),rgba(0,132,255,.34));
+    border-top:1px solid rgba(29,155,240,.42);border-radius:60% 0 0 0;
+    transform:rotate(-8deg);pointer-events:none;
+  }
+  :root[data-theme="dark"] .simple-drawer-account>* {position:relative;z-index:1;}
+  :root[data-theme="dark"] .simple-drawer-account .avatar {
+    box-shadow:0 0 0 2px rgba(29,155,240,.8),0 0 20px rgba(29,155,240,.18)!important;
+  }
+  :root[data-theme="dark"] .simple-drawer-account strong {color:#f5faff!important;}
+  :root[data-theme="dark"] .simple-drawer-account>svg {color:#8fcfff!important;}
+  :root[data-theme="dark"] .simple-drawer-stats {color:#9eafbd!important;}
+  :root[data-theme="dark"] .simple-drawer-stats b {color:#f3f8fc!important;}
+  :root[data-theme="dark"] .simple-drawer-section {border-color:rgba(128,164,190,.16)!important;}
+  :root[data-theme="dark"] .simple-drawer-section-title {
+    color:#8fa5b7!important;letter-spacing:1.55px!important;
+  }
+  :root[data-theme="dark"] .simple-drawer-links .simple-drawer-section>button {
+    color:#edf5fb!important;border:1px solid transparent!important;
+    background:transparent!important;
+  }
+  :root[data-theme="dark"] .simple-drawer-links .simple-drawer-section>button svg {
+    color:#b5c5d2!important;stroke-width:1.9!important;
+    filter:drop-shadow(0 0 5px rgba(29,155,240,.07));
+  }
+  :root[data-theme="dark"] .simple-drawer-links .simple-drawer-section>button:hover {
+    background:rgba(29,155,240,.075)!important;
+    border-color:rgba(29,155,240,.14)!important;
+  }
+  :root[data-theme="dark"] .simple-drawer-links .simple-drawer-section>button[aria-current="page"] {
+    color:#eaf7ff!important;
+    background:linear-gradient(100deg,rgba(0,145,255,.23),rgba(29,155,240,.075))!important;
+    border:1px solid rgba(29,155,240,.30)!important;
+    box-shadow:inset 3px 0 #1D9BF0,0 5px 18px rgba(0,132,255,.08)!important;
+  }
+  :root[data-theme="dark"] .simple-drawer-links .simple-drawer-section>button[aria-current="page"] svg {
+    color:#39aaff!important;filter:drop-shadow(0 0 7px rgba(29,155,240,.35));
+  }
+  :root[data-theme="dark"] .simple-drawer-links .simple-drawer-section>button .simple-drawer-beta {
+    color:#c4d7e6!important;background:#101d28!important;
+    border-color:#2b4051!important;
+  }
+  :root[data-theme="dark"] .simple-drawer-preferences {
+    border-color:rgba(128,164,190,.16)!important;
+  }
+  :root[data-theme="dark"] .simple-drawer-preference-title {color:#eaf3fa!important;}
+  :root[data-theme="dark"] .simple-drawer-preference-title svg,
+  :root[data-theme="dark"] .simple-drawer-language>span svg,
+  :root[data-theme="dark"] .simple-drawer-session svg {color:#39aaff!important;}
+  :root[data-theme="dark"] .simple-drawer-themes,
+  :root[data-theme="dark"] .simple-drawer-language select {
+    background:linear-gradient(145deg,#0d1720,#080e14)!important;
+    border-color:#263746!important;
+  }
+  :root[data-theme="dark"] .simple-drawer-themes button {color:#b5c5d2!important;}
+  :root[data-theme="dark"] .simple-drawer-themes button.selected {
+    color:#fff!important;background:linear-gradient(110deg,#087ed0,#1D9BF0)!important;
+    box-shadow:0 4px 18px rgba(29,155,240,.28)!important;
+  }
+  :root[data-theme="dark"] .simple-drawer-language select {color:#edf5fb!important;}
+  :root[data-theme="dark"] .simple-drawer-session {
+    background:linear-gradient(145deg,#0d1720,#080e14)!important;
+    border-color:#2b4051!important;color:#f1f7fb!important;
+  }
+  :root[data-theme="dark"] .simple-drawer-session:hover {
+    background:rgba(29,155,240,.10)!important;border-color:rgba(29,155,240,.35)!important;
+  }
+  :root[data-theme="dark"] .simple-drawer-footer {color:#71889a!important;}
+  :root[data-theme="light"] .simple-drawer-account {
+    background:linear-gradient(135deg,#ffffff,#f4f9fd)!important;
+    border-color:#dceaf5!important;
+  }
+  :root[data-theme="light"] .simple-drawer-links .simple-drawer-section>button[aria-current="page"] {
+    background:linear-gradient(100deg,rgba(29,155,240,.13),rgba(29,155,240,.045))!important;
+    border:1px solid rgba(29,155,240,.18)!important;
+    box-shadow:inset 3px 0 #1D9BF0!important;
+  }
+}
