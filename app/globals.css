@@ -2916,3 +2916,257 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   background:var(--bg)!important;
   color:var(--text)!important;
 }
+
+
+/* SYBANO screen-by-screen surface normalization */
+:root {
+  --screen-bg:var(--bg);
+  --screen-panel:var(--surface);
+  --screen-card:var(--surface2);
+  --screen-border:var(--line);
+  --screen-text:var(--text);
+  --screen-muted:var(--muted);
+}
+:root[data-theme="light"] {
+  --screen-bg:#ffffff;
+  --screen-panel:#ffffff;
+  --screen-card:#f7f7f7;
+  --screen-border:#e8e8e8;
+  --screen-text:#111111;
+  --screen-muted:#626262;
+}
+:root[data-theme="dark"] {
+  --screen-bg:#000000;
+  --screen-panel:#111111;
+  --screen-card:#1b1b1b;
+  --screen-border:#303030;
+  --screen-text:#ffffff;
+  --screen-muted:#a0a0a0;
+}
+:root[data-theme] body,
+:root[data-theme] .app-shell,
+:root[data-theme] .main-column,
+:root[data-theme] .sidebar,
+:root[data-theme] .full-profile-page {
+  background:var(--screen-bg)!important;
+  color:var(--screen-text)!important;
+}
+:root[data-theme] .opp-root,
+:root[data-theme] .blum-live-page,
+:root[data-theme] .studio-plus,
+:root[data-theme] .blum-scheduler,
+:root[data-theme] .dm-app,
+:root[data-theme] .notify-app,
+:root[data-theme] .blum-ai,
+:root[data-theme] .blum-clips-page,
+:root[data-theme] .polls-panel,
+:root[data-theme] .bloom-root,
+:root[data-theme] .blum-stories,
+:root[data-theme] .full-profile-content {
+  background:var(--screen-bg)!important;
+  color:var(--screen-text)!important;
+}
+:root[data-theme] .opp-head,
+:root[data-theme] .live-hero,
+:root[data-theme] .studio-top,
+:root[data-theme] .scheduler-top,
+:root[data-theme] .dm-top,
+:root[data-theme] .notify-head,
+:root[data-theme] .ai-hero,
+:root[data-theme] .clips-head,
+:root[data-theme] .polls-head,
+:root[data-theme] .bloom-heading,
+:root[data-theme] .stories-head,
+:root[data-theme] .panel-title,
+:root[data-theme] .mobile-topbar {
+  background:var(--screen-panel)!important;
+  color:var(--screen-text)!important;
+  border-color:var(--screen-border)!important;
+}
+:root[data-theme] .opp-card,
+:root[data-theme] .live-card,
+:root[data-theme] .studio-panel,
+:root[data-theme] .poll-card,
+:root[data-theme] .dm-thread,
+:root[data-theme] .notify-row,
+:root[data-theme] .ai-output,
+:root[data-theme] .clip-empty,
+:root[data-theme] .bloom-card,
+:root[data-theme] .bloom-detail,
+:root[data-theme] .stories-dialog,
+:root[data-theme] .right-panel,
+:root[data-theme] .community-card,
+:root[data-theme] .feature-hero,
+:root[data-theme] .full-profile-collaboration {
+  background:var(--screen-panel)!important;
+  color:var(--screen-text)!important;
+  border-color:var(--screen-border)!important;
+  box-shadow:none!important;
+}
+:root[data-theme] .opp-head h2,
+:root[data-theme] .live-hero h2,
+:root[data-theme] .studio-top h2,
+:root[data-theme] .scheduler-top h2,
+:root[data-theme] .notify-head h2,
+:root[data-theme] .ai-hero h2,
+:root[data-theme] .clips-head h2,
+:root[data-theme] .polls-head h2,
+:root[data-theme] .bloom-heading h2,
+:root[data-theme] .stories-head h2,
+:root[data-theme] .full-profile-name h2 {
+  color:var(--screen-text)!important;
+}
+:root[data-theme] .opp-head p,
+:root[data-theme] .live-hero p,
+:root[data-theme] .studio-top p,
+:root[data-theme] .scheduler-top p,
+:root[data-theme] .notify-head p,
+:root[data-theme] .ai-hero p,
+:root[data-theme] .feature-disclaimer,
+:root[data-theme] .full-profile-meta,
+:root[data-theme] .full-profile-stats,
+:root[data-theme] .full-profile-name>span {
+  color:var(--screen-muted)!important;
+}
+:root[data-theme] .opp-filters button,
+:root[data-theme] .notify-filters button,
+:root[data-theme] .ai-tabs button,
+:root[data-theme] .ai-starters button,
+:root[data-theme] .bloom-kinds button,
+:root[data-theme] .full-profile-top-actions>button {
+  background:var(--screen-card)!important;
+  color:var(--screen-text)!important;
+  border:1px solid var(--screen-border)!important;
+}
+:root[data-theme] .opp-filters button.active,
+:root[data-theme] .notify-filters button.selected,
+:root[data-theme] .ai-tabs button.active,
+:root[data-theme] .bloom-kinds button.active {
+  background:var(--screen-text)!important;
+  color:var(--screen-bg)!important;
+  border-color:var(--screen-text)!important;
+}
+:root[data-theme] .opp-search input,
+:root[data-theme] .dm-search input,
+:root[data-theme] .ai-form textarea,
+:root[data-theme] .studio-form textarea,
+:root[data-theme] .schedule-form input,
+:root[data-theme] .schedule-form textarea,
+:root[data-theme] .bloom-search input,
+:root[data-theme] .bloom-form input,
+:root[data-theme] .bloom-form textarea {
+  background:var(--screen-card)!important;
+  color:var(--screen-text)!important;
+  border:1px solid var(--screen-border)!important;
+}
+:root[data-theme] .opp-search input::placeholder,
+:root[data-theme] .dm-search input::placeholder,
+:root[data-theme] .bloom-search input::placeholder {
+  color:var(--screen-muted)!important;
+}
+:root[data-theme] .post-card,
+:root[data-theme] .home-status-strip,
+:root[data-theme] .full-profile-tabs,
+:root[data-theme] .full-profile-reply,
+:root[data-theme] .schedule-list,
+:root[data-theme] .dm-chat,
+:root[data-theme] .dm-history,
+:root[data-theme] .studio-chart,
+:root[data-theme] .studio-metrics>div {
+  background:var(--screen-bg)!important;
+  color:var(--screen-text)!important;
+  border-color:var(--screen-border)!important;
+}
+:root[data-theme] .post-body,
+:root[data-theme] .author-name,
+:root[data-theme] .full-profile-bio,
+:root[data-theme] .full-profile-headline,
+:root[data-theme] .studio-metrics strong {
+  color:var(--screen-text)!important;
+}
+:root[data-theme] .post-handle,
+:root[data-theme] .post-actions,
+:root[data-theme] .full-profile-pin-heading,
+:root[data-theme] .full-profile-pin-actions button {
+  color:var(--screen-muted)!important;
+}
+:root[data-theme] .full-profile-tabs button {
+  color:var(--screen-muted)!important;
+}
+:root[data-theme] .full-profile-tabs button.selected {
+  color:var(--screen-text)!important;
+}
+:root[data-theme] .full-profile-tabs button.selected:after {
+  background:var(--screen-text)!important;
+}
+:root[data-theme] .full-profile-cover,
+:root[data-theme] .profile-banner {
+  background:var(--screen-card)!important;
+}
+:root[data-theme] .mobile-bottom {
+  background:var(--screen-panel)!important;
+  border-color:var(--screen-border)!important;
+}
+:root[data-theme] .mobile-bottom button,
+:root[data-theme] .mobile-bottom button.active {
+  color:var(--screen-text)!important;
+}
+:root[data-theme] .side-link,
+:root[data-theme] .side-link.active,
+:root[data-theme] .feed-tabs button,
+:root[data-theme] .feed-tabs button.selected {
+  color:var(--screen-text)!important;
+}
+:root[data-theme] .side-link.active,
+:root[data-theme] .side-link:hover,
+:root[data-theme] .feed-tabs button:hover {
+  background:var(--screen-card)!important;
+  box-shadow:none!important;
+}
+:root[data-theme] .simple-drawer-shell,
+:root[data-theme] .simple-drawer-header,
+:root[data-theme] .simple-drawer-body,
+:root[data-theme] .simple-drawer-preferences {
+  background:var(--screen-bg)!important;
+  color:var(--screen-text)!important;
+  border-color:var(--screen-border)!important;
+}
+:root[data-theme] .simple-drawer-section button,
+:root[data-theme] .simple-drawer-account,
+:root[data-theme] .simple-drawer-session,
+:root[data-theme] .simple-drawer-preference-title,
+:root[data-theme] .simple-drawer-language {
+  color:var(--screen-text)!important;
+}
+:root[data-theme] .simple-drawer-section button:hover,
+:root[data-theme] .simple-drawer-account:hover,
+:root[data-theme] .simple-drawer-session:hover {
+  background:var(--screen-card)!important;
+}
+:root[data-theme] .simple-drawer-themes button.selected {
+  background:var(--screen-text)!important;
+  color:var(--screen-bg)!important;
+}
+:root[data-theme] .primary-btn,
+:root[data-theme] .side-post,
+:root[data-theme] .floating-compose,
+:root[data-theme] .follow-btn,
+:root[data-theme] .chat-send button,
+:root[data-theme] .ai-generate,
+:root[data-theme] .live-create,
+:root[data-theme] .schedule-form button {
+  background:var(--screen-text)!important;
+  color:var(--screen-bg)!important;
+  border-color:var(--screen-text)!important;
+  box-shadow:none!important;
+}
+:root[data-theme] .clip-stack,
+:root[data-theme] .blum-clip {
+  background:var(--screen-bg)!important;
+}
+:root[data-theme] .clip-overlay,
+:root[data-theme] .clip-details,
+:root[data-theme] .clip-author,
+:root[data-theme] .clip-actions {
+  color:#ffffff!important;
+}
