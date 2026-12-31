@@ -3891,3 +3891,121 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   .home-status-strip .fb-story-card {flex-basis:108px;width:108px;height:176px;min-height:176px;}
   .home-inline-actions>button {padding-inline:8px;}
 }
+
+
+/* SYBANO Home — premium technology feature row and AI composer */
+.home-inline-composer {
+  display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;
+  gap:10px 12px;padding:14px 15px 12px;background:var(--bg);
+  border-bottom:1px solid var(--line);
+}
+.home-inline-avatar {display:grid;place-items:center;width:42px;height:42px;border-radius:50%;overflow:hidden;}
+.home-inline-prompt {
+  min-width:0;height:44px;padding:0 15px;text-align:left;
+  border:1px solid var(--line);border-radius:24px;background:var(--surface2);
+  color:var(--muted);font-size:14px;font-weight:560;
+}
+.home-inline-prompt:hover {border-color:var(--brand);}
+.home-inline-ai {
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  min-height:40px;padding:0 13px;border-radius:22px;
+  color:#fff;background:linear-gradient(135deg,#087ed0,#1D9BF0);
+  border:1px solid rgba(115,203,255,.55);font-weight:850;
+  box-shadow:0 5px 16px rgba(29,155,240,.22);
+}
+.home-inline-ai svg {stroke-width:2.3;}
+.home-inline-actions {
+  grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;padding-top:2px;
+}
+.home-inline-actions>button {
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  min-height:39px;padding:0 8px;border-radius:22px;
+  color:var(--text);background:var(--surface2);border:1px solid var(--line);
+  font-size:12px;font-weight:760;
+}
+.home-inline-actions>button svg {color:var(--brand);stroke-width:2.1;}
+.home-inline-actions>button:hover {background:var(--brand-soft);border-color:rgba(29,155,240,.32);}
+.home-feature-shortcuts {
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;
+  padding:12px 13px 14px;background:var(--bg);
+  border-bottom:1px solid var(--line);
+}
+.home-feature-shortcuts>button {
+  position:relative;display:flex;min-width:0;min-height:106px;
+  flex-direction:column;align-items:center;justify-content:center;gap:9px;
+  padding:10px 5px;border-radius:16px;
+  background:linear-gradient(155deg,var(--surface2),var(--surface));
+  border:1px solid var(--line);color:var(--text);
+  box-shadow:0 4px 13px rgba(0,0,0,.07);
+  transition:transform .17s ease,border-color .17s ease,box-shadow .17s ease;
+}
+.home-feature-shortcuts>button:hover {
+  transform:translateY(-2px);border-color:rgba(29,155,240,.5);
+  box-shadow:0 7px 18px rgba(29,155,240,.10);
+}
+.home-shortcut-icon {
+  display:grid;place-items:center;width:43px;height:43px;border-radius:14px;
+  border:1px solid rgba(29,155,240,.25);
+  background:linear-gradient(145deg,rgba(29,155,240,.19),rgba(29,155,240,.055));
+  color:#1D9BF0;box-shadow:inset 0 1px rgba(255,255,255,.08);
+}
+.home-shortcut-icon svg {stroke-width:2.1;filter:drop-shadow(0 0 5px currentColor);}
+.shortcut-circles {color:#b18cff;border-color:rgba(177,140,255,.35);background:linear-gradient(145deg,rgba(177,140,255,.2),rgba(177,140,255,.06));}
+.shortcut-opportunities {color:#35baff;}
+.shortcut-clips {color:#bd83ff;border-color:rgba(189,131,255,.34);background:linear-gradient(145deg,rgba(189,131,255,.2),rgba(189,131,255,.06));}
+.shortcut-ai {color:#28c9f5;}
+.shortcut-premium {color:#ffc94e;border-color:rgba(255,201,78,.55);background:linear-gradient(145deg,rgba(255,201,78,.2),rgba(255,155,35,.07));}
+.home-feature-shortcuts>button strong {
+  font-size:10.5px;line-height:1.22;text-align:center;font-weight:820;
+  letter-spacing:-.1px;overflow-wrap:anywhere;
+}
+.home-feature-shortcuts>button>small {
+  position:absolute;right:5px;top:5px;min-width:24px;height:19px;
+  display:grid;place-items:center;padding:0 6px;border-radius:999px;
+  background:linear-gradient(135deg,#087ed0,#1D9BF0);color:#fff;
+  font-size:9px;font-weight:900;box-shadow:0 3px 8px rgba(29,155,240,.25);
+}
+.home-feature-shortcuts>button:has(.shortcut-premium) .home-shortcut-icon {
+  box-shadow:0 0 14px rgba(255,201,78,.12),inset 0 1px rgba(255,255,255,.08);
+}
+:root[data-theme="dark"] .home-inline-composer,
+:root[data-theme="dark"] .home-feature-shortcuts {background:#05080d;}
+:root[data-theme="dark"] .home-inline-prompt {
+  color:#c6d6e5;background:linear-gradient(145deg,#111d29,#0a1119);
+  border-color:#253747;
+}
+:root[data-theme="dark"] .home-feature-shortcuts>button {
+  background:linear-gradient(155deg,#101b27,#080e15);
+  border-color:#25394a;color:#f2f8fc;
+  box-shadow:0 7px 18px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.035);
+}
+:root[data-theme="dark"] .home-inline-actions>button {
+  background:linear-gradient(145deg,#101b27,#080e15);
+  border-color:#25394a;color:#e9f3fa;
+}
+:root[data-theme="light"] .home-feature-shortcuts>button {
+  background:linear-gradient(155deg,#fff,#f3f8fd);
+  border-color:#e0eaf3;box-shadow:0 5px 14px rgba(20,50,80,.06);
+}
+@media(max-width:700px) {
+  .home-inline-composer {grid-template-columns:38px minmax(0,1fr) auto;gap:9px;padding:12px 11px 11px;}
+  .home-inline-avatar {width:38px;height:38px;}
+  .home-inline-prompt {height:41px;padding:0 12px;font-size:12px;}
+  .home-inline-ai {min-height:37px;padding:0 10px;font-size:12px;}
+  .home-inline-actions {gap:6px;}
+  .home-inline-actions>button {min-height:37px;gap:5px;padding:0 5px;font-size:11px;}
+  .home-inline-actions>button svg {width:17px;height:17px;}
+  .home-feature-shortcuts {gap:6px;padding:10px 9px 12px;}
+  .home-feature-shortcuts>button {min-height:98px;padding:8px 3px;gap:8px;border-radius:14px;}
+  .home-shortcut-icon {width:38px;height:38px;border-radius:12px;}
+  .home-shortcut-icon svg {width:21px;height:21px;}
+  .home-feature-shortcuts>button strong {font-size:9.5px;}
+}
+@media(max-width:370px) {
+  .home-feature-shortcuts {gap:4px;padding-inline:6px;}
+  .home-feature-shortcuts>button {min-height:91px;}
+  .home-shortcut-icon {width:34px;height:34px;}
+  .home-feature-shortcuts>button strong {font-size:8.7px;}
+  .home-inline-ai {padding-inline:8px;}
+}
