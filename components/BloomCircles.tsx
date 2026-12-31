@@ -86,7 +86,7 @@ export default function BloomCircles({userId,requestAuth,language}:{userId:strin
  }
  const chosen=circles.find(c=>c.id===active);
  return <section className="bloom-root">
-  <header className="bloom-heading"><small>BLUMBOOK ORIGINAL</small><h2>Bloom Circles <span>✳</span></h2><p>{ha?"Inda tattaunawa take zama dama.":"Where conversations become opportunities."}</p></header>
+  <header className="bloom-heading"><small>SYBANO ORIGINAL</small><h2>Bloom Circles <span>✳</span></h2><p>{ha?"Inda tattaunawa take zama dama.":"Where conversations become opportunities."}</p></header>
   {error&&<p className="bloom-error" role="status">{error}</p>}
   {!chosen?<div>
     <label className="bloom-search"><Search size={19}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder={ha?"Nemo ƙungiya":"Find a circle"}/></label>
