@@ -924,6 +924,16 @@ export default function SYBANOApp({forceDemo=false}:{forceDemo?:boolean}={}) {
         </>}
       </div>
 
+      {view === "home" && <section className="home-inline-composer" aria-label="Create a post">
+        <button className="home-inline-avatar" onClick={()=>isCloudEnabled&&!cloudUserId?setAuthOpen(true):openProfile(me.id)} aria-label="Open your profile"><Avatar profile={me} size="small"/></button>
+        <button className="home-inline-prompt" onClick={()=>openComposer("post")}>What&apos;s happening?</button>
+        <div className="home-inline-actions">
+          <button onClick={()=>openComposer("photo")} aria-label="Create photo post"><ImagePlus size={19}/><span>Photo</span></button>
+          <button onClick={()=>openComposer("video")} aria-label="Create video post"><Video size={19}/><span>Video</span></button>
+          <button className="home-inline-write" onClick={()=>openComposer("post")} aria-label="Write a post"><Feather size={18}/></button>
+        </div>
+      </section>}
+
       {(view === "home" || view === "stories") && <section className={view === "home" ? "home-status-strip" : "stories-destination"} aria-label="SYBANO stories">
         <StoriesRail compact={view === "home"} forceDemo={forceDemo} showcaseWhenEmpty userId={cloudUserId} profiles={allPeople} onSignIn={()=>setAuthOpen(true)} launchCreate={storyLaunch}/>
       </section>}
