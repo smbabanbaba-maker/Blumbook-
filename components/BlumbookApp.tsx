@@ -46,10 +46,10 @@ const NAV: { id: View; label: string; Icon: LucideIcon }[] = [
   { id: "messages", label: "Messages", Icon: Mail },
   { id: "communities", label: "Communities", Icon: UsersRound },
   { id: "opportunities", label: "Opportunities", Icon: Handshake },
-  { id: "clips", label: "Blum Clips", Icon: Play },
+  { id: "clips", label: "SYBANO Clips", Icon: Play },
   { id: "polls", label: "Polls", Icon: ChartNoAxesCombined },
   { id: "live", label: "Live", Icon: Radio },
-  { id: "ai", label: "Blum AI", Icon: Sparkles },
+  { id: "ai", label: "SYBANO AI", Icon: Sparkles },
   { id: "schedule", label: "Scheduled", Icon: CalendarDays },
   { id: "verification", label: "Creator Access", Icon: ShieldCheck },
   { id: "bookmarks", label: "Bookmarks", Icon: Bookmark },
@@ -67,7 +67,7 @@ const demoThreads = [
 ];
 const initialChats: Record<string, ChatMessage[]> = {
   amina: [
-    { id:"cm1", sender:"them", text:"Hey! Welcome to Blumbook 👋", time:"10:23" },
+    { id:"cm1", sender:"them", text:"Hey! Welcome to SYBANO 👋", time:"10:23" },
     { id:"cm2", sender:"me", text:"Thank you! Excited to be here.", time:"10:24" },
     { id:"cm3", sender:"them", text:"That sounds amazing! 💙", time:"10:25" },
   ],
@@ -86,7 +86,7 @@ function Name({ profile }: { profile: Profile }) {
   return <span className="author-name">{profile.display_name}{profile.verified && <CheckCircle2 aria-label="Verified" className="verified" size={15} fill="currentColor" />}</span>;
 }
 function Brand({ compact = false }: { compact?: boolean }) {
-  return <span className={"brand " + (compact ? "brand-compact" : "")}><img src="/logo.svg" alt="" /><strong>Blumbook</strong></span>;
+  return <span className={"brand " + (compact ? "brand-compact" : "")}><img src="/logo.svg" alt="" /><strong>SYBANO</strong></span>;
 }
 function PostCard({
   post, author, onLike, onRepost, onBookmark, onReply, onOpen, onProfile, onShare, onMute, onReport, onViewVideo, onTranslate, isDemo,
@@ -112,7 +112,7 @@ function PostCard({
             <button onClick={()=>{onReport(post,"Harassment");setOptions(false);}}>Report harassment (beta)</button>
           </div>}</div>
       </div>
-      <button className="post-body post-body-open" aria-label="Open post conversation" onClick={()=>onOpen(post)}>{post.body}</button><button className="post-translate-link" onClick={()=>onTranslate(post)}><Languages size={14}/> Translate / Blum AI</button>
+      <button className="post-body post-body-open" aria-label="Open post conversation" onClick={()=>onOpen(post)}>{post.body}</button><button className="post-translate-link" onClick={()=>onTranslate(post)}><Languages size={14}/> Translate / SYBANO AI</button>
       {post.image_url&&<button className="post-image-wrap" aria-label="Open post details" onClick={()=>onOpen(post)}><img className="post-image" src={post.image_url} alt="Image in this post" loading="lazy"/></button>}{post.video_url&&<button className="post-video-preview" aria-label="Watch video" onClick={()=>onViewVideo(post)}><video src={post.video_url} preload="metadata" muted playsInline/><span><Play size={21}/> Watch video</span></button>}
       <div className="post-actions">
         <button aria-label="Reply" onClick={() => onReply(post)}><MessageCircle size={18}/><span>{shortCount(post.replies)}</span></button>
@@ -135,7 +135,7 @@ function Modal({ children, close }: { children: ReactNode; close: () => void }) 
   return <div className="modal-shade" onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}><div className="dialog" role="dialog" aria-modal="true">{children}</div></div>;
 }
 
-export default function BlumbookApp({forceDemo=false}:{forceDemo?:boolean}={}) {
+export default function SYBANOApp({forceDemo=false}:{forceDemo?:boolean}={}) {
   // Sandbox mode replaces the cloud client for the entire app. No demo action writes to production tables.
   const supabase=forceDemo?null:configuredSupabase;
   const isCloudEnabled=forceDemo?false:configuredCloudEnabled;
@@ -257,7 +257,7 @@ export default function BlumbookApp({forceDemo=false}:{forceDemo?:boolean}={}) {
     me,...people.filter(p=>p.id!==me.id),
     ...SHOWCASE_PEOPLE.filter(p=>p.id!==me.id&&!people.some(real=>real.id===p.id))
   ],[me,people]);
-  const lookup = useCallback((id: string) => allPeople.find((p) => p.id === id) || { id, display_name:"Blumbook member", username:"member", bio:"" }, [allPeople]);
+  const lookup = useCallback((id: string) => allPeople.find((p) => p.id === id) || { id, display_name:"SYBANO member", username:"member", bio:"" }, [allPeople]);
   const isMember = !isCloudEnabled || Boolean(cloudUserId);
   const notify = (message: string) => { setToast(message); window.setTimeout(() => setToast(""), 3400); };
   useEffect(() => {
@@ -344,7 +344,7 @@ export default function BlumbookApp({forceDemo=false}:{forceDemo?:boolean}={}) {
       const cleanProfiles: Profile[] = (profilesData || []).map((p) => ({ id:p.id, username:p.username, display_name:p.display_name, bio:p.bio || "", avatar_url:p.avatar_url, verified:p.verified, location:p.location,created_at:p.created_at,banner_url:profileMeta.get(p.id)?.banner_url||null,pinned_post_id:profileMeta.get(p.id)?.pinned_post_id||null,headline:extras.get(p.id)?.headline||"",skills:extras.get(p.id)?.skills||[],portfolio_url:extras.get(p.id)?.portfolio_url||"",open_to_collab:extras.get(p.id)?.open_to_collab===true }));
       setPeople(cleanProfiles);
       const mine = cleanProfiles.find((p) => p.id === user?.id);
-      setMember(user ? (mine || { id:user.id, username:(user.email || "member").split("@")[0], display_name:user.user_metadata?.full_name || "Blumbook member", bio:"" }) : null);
+      setMember(user ? (mine || { id:user.id, username:(user.email || "member").split("@")[0], display_name:user.user_metadata?.full_name || "SYBANO member", bio:"" }) : null);
       setFollowed((followsData || []).filter((f) => f.follower_id === user?.id).map((f) => f.following_id));
       const tally:Record<string,{following:number;followers:number}>={};
       for(const f of (followsData||[])){
@@ -500,7 +500,7 @@ export default function BlumbookApp({forceDemo=false}:{forceDemo?:boolean}={}) {
   const shareComment=async(comment:Comment)=>{
     const url=window.location.origin+(forceDemo||SAMPLE_POST_IDS.has(comment.post_id)?"/demo":"/")+"?post="+encodeURIComponent(comment.post_id)+"&comment="+encodeURIComponent(comment.id);
     try{
-      if(navigator.share){await navigator.share({title:"Blumbook comment",url});return;}
+      if(navigator.share){await navigator.share({title:"SYBANO comment",url});return;}
       await navigator.clipboard.writeText(url);notify("Comment link copied.");
     }catch(error){
       if(error instanceof DOMException&&error.name==="AbortError")return;
@@ -569,7 +569,7 @@ export default function BlumbookApp({forceDemo=false}:{forceDemo?:boolean}={}) {
   };
   const authSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!supabase) { setDemoSignedIn(true); setAuthOpen(false); notify("You're exploring Blumbook demo mode."); return; }
+    if (!supabase) { setDemoSignedIn(true); setAuthOpen(false); notify("You're exploring SYBANO demo mode."); return; }
     setBusy(true);
     const action = signUp
       ? await supabase.auth.signUp({ email:authEmail.trim(), password:authPassword, options:{ data:{ full_name:authName.trim() } } })
@@ -703,7 +703,7 @@ export default function BlumbookApp({forceDemo=false}:{forceDemo?:boolean}={}) {
     setProfileMore(false);
     const link=profileUrl(p);
     try {
-      if(navigator.share){await navigator.share({title:p.display_name+" on Blumbook",url:link});return;}
+      if(navigator.share){await navigator.share({title:p.display_name+" on SYBANO",url:link});return;}
       await navigator.clipboard.writeText(link);
       notify("Profile link copied.");
     }catch(error){
@@ -811,7 +811,7 @@ export default function BlumbookApp({forceDemo=false}:{forceDemo?:boolean}={}) {
     {id:"security",title:"Security and account access",description:"Manage your sign-in, account protection, and connected devices.",Icon:LockKeyhole},
     {id:"privacy",title:"Privacy and safety",description:"Choose how you share, interact, and control your experience.",Icon:ShieldCheck},
     {id:"notifications",title:"Notifications",description:"Choose which updates you want to receive about your activity.",Icon:Bell},
-    {id:"accessibility",title:"Accessibility, display, and languages",description:"Customize the way Blumbook looks and feels.",Icon:Accessibility},
+    {id:"accessibility",title:"Accessibility, display, and languages",description:"Customize the way SYBANO looks and feels.",Icon:Accessibility},
     {id:"resources",title:"Additional resources",description:"Find help, product information, and useful resources.",Icon:Link2}
   ];
   const filteredSettings = settingsConfig.filter(item => (item.title + " " + item.description).toLowerCase().includes(settingsSearch.toLowerCase()));
@@ -825,19 +825,19 @@ export default function BlumbookApp({forceDemo=false}:{forceDemo?:boolean}={}) {
     setMenuOpen(false);
     const url=window.location.origin;
     try{
-      if(navigator.share){await navigator.share({title:"Join Blumbook",text:"Talk. Share. Bloom.",url});return;}
+      if(navigator.share){await navigator.share({title:"Join SYBANO",text:"Talk. Share. Bloom.",url});return;}
       await navigator.clipboard.writeText(url);notify("Invitation link copied.");
     }catch(error){
       if(error instanceof DOMException && error.name==="AbortError")return;
-      try{await navigator.clipboard.writeText(url);notify("Blumbook link copied.");}
-      catch{window.prompt("Copy your Blumbook invitation link:",url);}
+      try{await navigator.clipboard.writeText(url);notify("SYBANO link copied.");}
+      catch{window.prompt("Copy your SYBANO invitation link:",url);}
     }
   };
 
   return <div className={"app-shell "+(compactText?"large-type":"")}>
-    <aside className={"sidebar " + (menuOpen ? "sidebar-open" : "")} aria-label="Blumbook navigation">
+    <aside className={"sidebar " + (menuOpen ? "sidebar-open" : "")} aria-label="SYBANO navigation">
       <div className="desktop-sidebar">
-        <button className="brand-button" onClick={() => navigate("home")} aria-label="Blumbook home"><Brand /></button>
+        <button className="brand-button" onClick={() => navigate("home")} aria-label="SYBANO home"><Brand /></button>
         <nav className="side-nav">{NAV.filter(({id})=>["home","explore","clips","notifications","messages","bookmarks","communities","opportunities","polls","creator"].includes(id)).map(({ id, label, Icon }) => <button key={id} className={"side-link " + (view === id ? "active" : "")} onClick={() => id==="profile"?openProfile(me.id):navigate(id)}><Icon size={24} strokeWidth={view === id ? 2.5 : 1.85}/><span>{label}</span>{id === "notifications" && <i className="notification-pip"/>}</button>)}</nav>
         <button className="primary-btn side-post" onClick={()=>setCreateMenuOpen(true)}><Plus size={19}/><span>Create</span></button>
         <button className="side-account" onClick={() => isCloudEnabled && !cloudUserId ? setAuthOpen(true) : openProfile(me.id)}>
@@ -846,7 +846,7 @@ export default function BlumbookApp({forceDemo=false}:{forceDemo?:boolean}={}) {
       </div>
       <div className="mobile-drawer-content simple-drawer-shell">
         <header className="simple-drawer-header">
-          <div className="simple-drawer-brand"><img src="/logo.svg" alt=""/><strong>Blumbook</strong></div>
+          <div className="simple-drawer-brand"><img src="/logo.svg" alt=""/><strong>SYBANO</strong></div>
           <button aria-label="Close menu" className="simple-drawer-close" onClick={()=>setMenuOpen(false)}><X size={23}/></button>
         </header>
         <div className="simple-drawer-body">
@@ -872,7 +872,7 @@ export default function BlumbookApp({forceDemo=false}:{forceDemo?:boolean}={}) {
               <h3 className="simple-drawer-section-title">{menuLabel("COMMUNITY & DISCOVERY","AL’UMMA DA BINCIKE")}</h3>
               <button aria-current={view==="communities"?"page":undefined} onClick={()=>navigate("communities")}><UsersRound size={21}/><span>Bloom Circles</span></button>
               <button aria-current={view==="opportunities"?"page":undefined} onClick={()=>navigate("opportunities")}><Handshake size={21}/><span>Bloom Opportunities</span></button>
-              <button aria-current={view==="clips"?"page":undefined} onClick={()=>navigate("clips")}><Play size={21}/><span>Blum Clips</span></button>
+              <button aria-current={view==="clips"?"page":undefined} onClick={()=>navigate("clips")}><Play size={21}/><span>SYBANO Clips</span></button>
               <button aria-current={view==="stories"?"page":undefined} onClick={()=>navigate("stories")}><ImagePlus size={21}/><span>{menuLabel("Stories","Labarai")}</span></button>
               <button aria-current={view==="live"?"page":undefined} onClick={()=>navigate("live")}><Radio size={21}/><span>Live Sessions</span></button>
               <button aria-current={view==="polls"?"page":undefined} onClick={()=>navigate("polls")}><Vote size={21}/><span>Polls</span></button>
@@ -880,7 +880,7 @@ export default function BlumbookApp({forceDemo=false}:{forceDemo?:boolean}={}) {
             <section className="simple-drawer-section" aria-label="Creator tools">
               <h3 className="simple-drawer-section-title">{menuLabel("CREATOR TOOLS","KAYAN MASU ƘIRƘIRA")}</h3>
               <button aria-current={view==="creator"?"page":undefined} onClick={()=>navigate("creator")}><ChartNoAxesCombined size={21}/><span>{tr("Creator Studio")}</span></button>
-              <button aria-current={view==="ai"?"page":undefined} onClick={()=>navigate("ai")}><Sparkles size={21}/><span>Blum AI</span></button>
+              <button aria-current={view==="ai"?"page":undefined} onClick={()=>navigate("ai")}><Sparkles size={21}/><span>SYBANO AI</span></button>
               <button aria-current={view==="verification"||view==="premium"?"page":undefined} onClick={()=>navigate("verification")}><ShieldCheck size={21}/><span>{menuLabel("Verification & Premium","Tabbatarwa da Premium")}</span></button>
               <button aria-current={view==="earnings"?"page":undefined} onClick={()=>navigate("earnings")}><Wallet size={21}/><span>{menuLabel("Creator Earnings","Kuɗin masu ƙirƙira")}</span><small className="simple-drawer-beta">{menuLabel("Planned","Ana shiryawa")}</small></button>
             </section>
@@ -906,7 +906,7 @@ export default function BlumbookApp({forceDemo=false}:{forceDemo?:boolean}={}) {
             {((isCloudEnabled&&!cloudUserId)||(!isCloudEnabled&&!demoSignedIn))?<LogIn size={20}/>:<LogOut size={20}/>}
             <span>{((isCloudEnabled&&!cloudUserId)||(!isCloudEnabled&&!demoSignedIn))?tr("Log in"):tr("Log out")}</span>
           </button>
-          <p className="simple-drawer-footer">Blumbook · Preview v0.1</p>
+          <p className="simple-drawer-footer">SYBANO · Preview v0.1</p>
         </div>
       </div>
     </aside>
@@ -918,16 +918,16 @@ export default function BlumbookApp({forceDemo=false}:{forceDemo?:boolean}={}) {
           <div className="mobile-settings-heading"><strong>{settingsPanel ? settingsConfig.find(s => s.id === settingsPanel)?.title : "Settings"}</strong><small>@{me.username}</small></div>
         </> : <>
           <button className="avatar-action" onClick={() => isCloudEnabled && !cloudUserId ? setAuthOpen(true) : openProfile(me.id)} aria-label="Your profile"><Avatar profile={me} size="small"/></button>
-          <button onClick={() => navigate("home")} className="mobile-brand"><img src="/logo.svg" alt="Blumbook"/><strong>Blumbook</strong>{forceDemo&&<small className="blum-demo-chip">DEMO</small>}</button>
+          <button onClick={() => navigate("home")} className="mobile-brand"><img src="/logo.svg" alt="SYBANO"/><strong>SYBANO</strong>{forceDemo&&<small className="blum-demo-chip">DEMO</small>}</button>
           <button aria-label="Open more menu" aria-expanded={menuOpen} className="icon-button top-more-button" onClick={()=>setMenuOpen(true)}><MoreHorizontal size={25}/></button>
         </>}
       </div>
 
-      {(view === "home" || view === "stories") && <section className={view === "home" ? "home-status-strip" : "stories-destination"} aria-label="Blumbook stories">
+      {(view === "home" || view === "stories") && <section className={view === "home" ? "home-status-strip" : "stories-destination"} aria-label="SYBANO stories">
         <StoriesRail compact={view === "home"} forceDemo={forceDemo} showcaseWhenEmpty userId={cloudUserId} profiles={allPeople} onSignIn={()=>setAuthOpen(true)} launchCreate={storyLaunch}/>
       </section>}
 
-      {view === "home" && <section className="clean-home" aria-label="Blumbook home">
+      {view === "home" && <section className="clean-home" aria-label="SYBANO home">
         {loadingCloud&&<div className="feed-skeleton" role="status" aria-label="Loading posts">{[0,1,2].map(i=><div key={i} className="skeleton-post"><span className="skeleton-avatar"/><div><i/><i/><i/></div></div>)}</div>}
         {!loadingCloud&&filteredPosts.length===0&&<div className="empty-state clean-home-empty"><h3>No posts yet</h3><p>Start a conversation, or discover people in Explore.</p><button className="outline-btn" onClick={()=>navigate("explore")}>Explore people</button></div>}
         {!loadingCloud&&filteredPosts.slice(0,feedLimit).map(post=><PostCard {...postProps(post)}/>)}
@@ -937,7 +937,7 @@ export default function BlumbookApp({forceDemo=false}:{forceDemo?:boolean}={}) {
       </section>}
 
       {view === "explore" && <>
-        <div className="search-header"><Search size={19}/><input aria-label="Search Blumbook" placeholder="Search Blumbook" value={query} onChange={(e)=>setQuery(e.target.value)}/>{query && <button aria-label="Clear search" onClick={()=>setQuery("")}><X size={18}/></button>}</div>
+        <div className="search-header"><Search size={19}/><input aria-label="Search SYBANO" placeholder="Search SYBANO" value={query} onChange={(e)=>setQuery(e.target.value)}/>{query && <button aria-label="Clear search" onClick={()=>setQuery("")}><X size={18}/></button>}</div>
         <div className="feed-tabs"><button className="selected">For you</button><button onClick={()=>setQuery("technology")}>Technology</button><button onClick={()=>setQuery("community")}>Community</button><button onClick={()=>setQuery("creators")}>Creators</button></div>
         {query ? <>
           <div className="section-label">People</div>
@@ -961,7 +961,7 @@ export default function BlumbookApp({forceDemo=false}:{forceDemo?:boolean}={}) {
       {view==="live"&&<LiveSessions userId={cloudUserId} profiles={allPeople} onSignIn={()=>setAuthOpen(true)} launchCreate={liveLaunch}/>}
       {view==="ai"&&<BlumAI userId={cloudUserId} onSignIn={()=>setAuthOpen(true)} seedText={aiSeed} seedTask={aiTask} onCompose={text=>openComposer("post",text)}/>}
       {view==="schedule"&&<ScheduledPosts userId={cloudUserId} onSignIn={()=>setAuthOpen(true)} launchCreate={scheduleLaunch} onCompose={text=>openComposer("post",text)}/>}
-      {view==="verification"&&<><CreatorAccess mode="verification" userId={cloudUserId} profile={me} onSignIn={()=>setAuthOpen(true)}/><div className="drawer-verification-premium"><button onClick={()=>navigate("premium")}><Crown size={21}/><span>Explore Blumbook Premium <small>Coming in a future release</small></span><ArrowRight size={17}/></button></div></>}
+      {view==="verification"&&<><CreatorAccess mode="verification" userId={cloudUserId} profile={me} onSignIn={()=>setAuthOpen(true)}/><div className="drawer-verification-premium"><button onClick={()=>navigate("premium")}><Crown size={21}/><span>Explore SYBANO Premium <small>Coming in a future release</small></span><ArrowRight size={17}/></button></div></>}
       {view==="earnings"&&<CreatorAccess mode="earnings" userId={cloudUserId} profile={me} onSignIn={()=>setAuthOpen(true)}/>}
       {view==="planner"&&<section className="drawer-planner"><PanelTitle>Drafts & Scheduled Posts</PanelTitle><p className="drawer-planner-note">Drafts stay on this device. Scheduling requires account setup and an active publishing service.</p><CreatorStudioPlus draftsOnly posts={posts} me={me} onCompose={text=>openComposer("post",text||"")}/><ScheduledPosts userId={cloudUserId} onSignIn={()=>setAuthOpen(true)} onCompose={text=>openComposer("post",text)}/></section>}
 
@@ -1037,7 +1037,7 @@ export default function BlumbookApp({forceDemo=false}:{forceDemo?:boolean}={}) {
         </>}
         {profileTab==="likes" && <>
           {activeProfile.id!==me.id
-            ? <div className="empty-state"><Heart size={30}/><h3>Likes are private</h3><p>Only you can see posts you've liked on Blumbook.</p></div>
+            ? <div className="empty-state"><Heart size={30}/><h3>Likes are private</h3><p>Only you can see posts you've liked on SYBANO.</p></div>
             :profileLikes.length?profileLikes.map(p=><PostCard {...postProps(p)}/>)
             :<div className="empty-state"><Heart size={30}/><h3>No liked posts yet</h3><p>Posts you like will be collected here.</p></div>}
         </>}
@@ -1124,11 +1124,11 @@ export default function BlumbookApp({forceDemo=false}:{forceDemo?:boolean}={}) {
             {filteredSettings.map(({id,title,description,Icon})=><button className="settings-directory-row" key={id} onClick={()=>{setSettingsPanel(id);window.scrollTo({top:0,behavior:"smooth"});}}><span className="settings-directory-icon"><Icon size={25} strokeWidth={1.85}/></span><span className="settings-directory-copy"><strong>{title}</strong><small>{description}</small></span><ArrowRight className="settings-chevron" size={17}/></button>)}
             {filteredSettings.length===0&&<div className="settings-search-empty"><Search size={26}/><strong>No matching settings</strong><small>Try searching for account, display, privacy or notifications.</small></div>}
           </div>
-          <div className="settings-bottom"><span>Blumbook Preview · Version 0.1.0</span><small>Talk. Share. Bloom.</small></div>
+          <div className="settings-bottom"><span>SYBANO Preview · Version 0.1.0</span><small>Talk. Share. Bloom.</small></div>
         </> : <>
           <div className="settings-detail">
             {settingsPanel==="account"&&<>
-              <h2>Account information</h2><p className="settings-description">Keep your Blumbook identity the way you want it.</p>
+              <h2>Account information</h2><p className="settings-description">Keep your SYBANO identity the way you want it.</p>
               <button className="settings-detail-row" onClick={openEdit}><UserRound size={22}/><span><strong>Edit your profile</strong><small>Change your name and bio</small></span><ArrowRight size={18}/></button>
               <button className="settings-detail-row" onClick={()=>openProfile(me.id)}><UsersRound size={22}/><span><strong>View your profile</strong><small>See your posts and public identity</small></span><ArrowRight size={18}/></button>
               <div className="settings-info-card"><strong>More data controls are being developed.</strong><p>Account archive downloads and deactivation require a secure account backend, so these actions are not available in this preview.</p></div>
@@ -1144,7 +1144,7 @@ export default function BlumbookApp({forceDemo=false}:{forceDemo?:boolean}={}) {
               <div className="settings-detail-row settings-static-row"><UserRound size={22}/><span><strong>Post visibility</strong><small>Posts are public in this preview. Private accounts are planned.</small></span></div>
               <div className="settings-detail-row settings-static-row"><ShieldCheck size={22}/><span><strong>Block and report</strong><small>Account hiding is device-only. Reporting requires a configured backend, and human moderation is not yet operational.</small></span></div>
               {mutedAuthors.length>0&&<div className="muted-accounts"><strong>Muted on this device</strong>{mutedAuthors.map(id=><div key={id}><span>{lookup(id).display_name}</span><button onClick={()=>{const v=mutedAuthors.filter(x=>x!==id);setMutedAuthors(v);window.localStorage.setItem("blumbook-muted",JSON.stringify(v));}}>Unmute</button></div>)}</div>}
-              <div className="settings-info-card"><strong>Your privacy matters.</strong><p>Do not publish sensitive information while Blumbook is being tested. Privacy policies and moderation controls must be in place before public registration.</p></div>
+              <div className="settings-info-card"><strong>Your privacy matters.</strong><p>Do not publish sensitive information while SYBANO is being tested. Privacy policies and moderation controls must be in place before public registration.</p></div>
             </>}
             {settingsPanel==="notifications"&&<>
               <h2>Notification preferences</h2><p className="settings-description">Personalize your in-app activity feed. These preferences are saved on this device.</p>
@@ -1165,18 +1165,18 @@ export default function BlumbookApp({forceDemo=false}:{forceDemo?:boolean}={}) {
               <label className="settings-language-row"><Languages size={22}/><span><strong>{tr("Language")}</strong><small>English / Hausa (beta; some screens still use English)</small></span><select aria-label="Language" value={language} onChange={e=>setLanguage(e.target.value as AppLanguage)}><option value="en">English</option><option value="ha">Hausa</option></select></label>
             </>}
             {settingsPanel==="resources"&&<>
-              <h2>Additional resources</h2><p className="settings-description">Helpful information about Blumbook.</p>
+              <h2>Additional resources</h2><p className="settings-description">Helpful information about SYBANO.</p>
               <button className="settings-detail-row" onClick={()=>navigate("help")}><CircleHelp size={22}/><span><strong>Help Center</strong><small>Frequently asked questions and guidance</small></span><ArrowRight size={18}/></button>
-              <div className="settings-detail-row settings-static-row"><Link2 size={22}/><span><strong>About Blumbook</strong><small>Talk. Share. Bloom. · Preview 0.1.0</small></span></div>
+              <div className="settings-detail-row settings-static-row"><Link2 size={22}/><span><strong>About SYBANO</strong><small>Talk. Share. Bloom. · Preview 0.1.0</small></span></div>
               <div className="settings-info-card"><strong>Building with care</strong><p>This is an early-stage platform. Terms, privacy documentation and support processes will be published before public launch.</p></div>
             </>}
           </div>
-          <div className="settings-bottom"><span>Blumbook Preview · Version 0.1.0</span><button onClick={backFromSettings}>Back to all settings</button></div>
+          <div className="settings-bottom"><span>SYBANO Preview · Version 0.1.0</span><button onClick={backFromSettings}>Back to all settings</button></div>
         </>}
       </section>}
 
       {view === "premium" && <div className="feature-page">
-        <PanelTitle>Blumbook Premium</PanelTitle>
+        <PanelTitle>SYBANO Premium</PanelTitle>
         <div className="feature-hero"><Crown size={33}/><span className="feature-overline">SOMETHING EXCEPTIONAL</span><h2>More room for your<br/>best ideas.</h2><p>Premium is being designed for people who want to create, connect and grow with more possibilities.</p><span className="feature-status">Coming in a future release</span></div>
         <div className="feature-rows"><div><Sparkles size={22}/><span><strong>A refined creator experience</strong><small>More ways to publish and manage content</small></span></div><div><UsersRound size={22}/><span><strong>Stronger communities</strong><small>Build meaningful connections</small></span></div><div><ChartNoAxesCombined size={22}/><span><strong>Deeper insights</strong><small>Understand how your stories perform</small></span></div></div>
       </div>}
@@ -1191,10 +1191,10 @@ export default function BlumbookApp({forceDemo=false}:{forceDemo?:boolean}={}) {
 
 
       {view === "creator" && <><CreatorStudioPlus posts={posts} me={me} onCompose={text=>openComposer("post",text||"")}/>
-       <div className="studio-next-tools"><button onClick={()=>navigate("ai")}><Sparkles size={19}/> Blum AI <ArrowRight size={17}/></button><button onClick={()=>navigate("schedule")}><CalendarDays size={19}/> Scheduled posts <ArrowRight size={17}/></button><button onClick={()=>navigate("verification")}><ShieldCheck size={19}/> Verification & Earnings <ArrowRight size={17}/></button></div></>}
+       <div className="studio-next-tools"><button onClick={()=>navigate("ai")}><Sparkles size={19}/> SYBANO AI <ArrowRight size={17}/></button><button onClick={()=>navigate("schedule")}><CalendarDays size={19}/> Scheduled posts <ArrowRight size={17}/></button><button onClick={()=>navigate("verification")}><ShieldCheck size={19}/> Verification & Earnings <ArrowRight size={17}/></button></div></>}
 
       {view === "help" && <div className="feature-page">
-        <PanelTitle>Help Center</PanelTitle><div className="feature-intro"><div className="feature-icon"><CircleHelp size={28}/></div><h2>How can we help?</h2><p>Everything you need to get comfortable on Blumbook.</p></div>
+        <PanelTitle>Help Center</PanelTitle><div className="feature-intro"><div className="feature-icon"><CircleHelp size={28}/></div><h2>How can we help?</h2><p>Everything you need to get comfortable on SYBANO.</p></div>
         <div className="faq-list">
           <details><summary>How do I switch between Dark and Light Mode?</summary><p>Open your profile menu, find Appearance, and tap Dark or Light. Your choice is saved on this device.</p></details>
           <details><summary>How do I create a post?</summary><p>Tap the plus button or the Post button. Write your thought and add an image if you wish.</p></details>
@@ -1206,11 +1206,11 @@ export default function BlumbookApp({forceDemo=false}:{forceDemo?:boolean}={}) {
     </main>
 
     <aside className="right-column">
-      <div className="right-search"><Search size={19}/><input aria-label="Search" placeholder="Search Blumbook" value={query} onChange={(e)=>{setQuery(e.target.value);setView("explore");}}/></div>
-      {isCloudEnabled && !cloudUserId && <section className="right-panel subscribe-panel"><h3>Welcome to Blumbook</h3><p>Meet new people, share your story and find your community.</p>{isCloudEnabled&&!cloudUserId?<button className="primary-btn" onClick={()=>{setSignUp(true);setAuthOpen(true);}}>Create your account</button>:<button className="primary-btn" onClick={()=>navigate("explore")}>Explore Blumbook</button>}</section>}
+      <div className="right-search"><Search size={19}/><input aria-label="Search" placeholder="Search SYBANO" value={query} onChange={(e)=>{setQuery(e.target.value);setView("explore");}}/></div>
+      {isCloudEnabled && !cloudUserId && <section className="right-panel subscribe-panel"><h3>Welcome to SYBANO</h3><p>Meet new people, share your story and find your community.</p>{isCloudEnabled&&!cloudUserId?<button className="primary-btn" onClick={()=>{setSignUp(true);setAuthOpen(true);}}>Create your account</button>:<button className="primary-btn" onClick={()=>navigate("explore")}>Explore SYBANO</button>}</section>}
       <section className="right-panel"><h3>What&apos;s happening</h3>{TRENDS.slice(0,4).map((t)=><button key={t.tag} className="right-trend" onClick={()=>{setQuery(t.tag.slice(1));navigate("explore");}}><small>{t.category}</small><strong>{t.tag}</strong><small>{t.posts}</small></button>)}<button className="panel-link" onClick={()=>navigate("explore")}>Show more</button></section>
       <section className="right-panel"><h3>Who to follow</h3>{people.filter((p)=>p.id!==me.id).slice(0,3).map((p)=><div className="suggestion" key={p.id}><button onClick={()=>openProfile(p.id)}><Avatar profile={p} size="small"/><span><strong>{p.display_name}</strong><small>@{p.username}</small></span></button><button className="follow-btn" onClick={()=>toggleFollow(p.id)}>{followed.includes(p.id)?"Following":"Follow"}</button></div>)}<button className="panel-link" onClick={()=>navigate("explore")}>Show more</button></section>
-      <footer className="right-footer">About · Privacy · Terms · Accessibility<br/>© {new Date().getFullYear()} Blumbook. Talk. Share. Bloom.</footer>
+      <footer className="right-footer">About · Privacy · Terms · Accessibility<br/>© {new Date().getFullYear()} SYBANO. Talk. Share. Bloom.</footer>
     </aside>
 
     <nav className={"mobile-bottom "+((view==="settings"||view==="clips"||view==="thread")?"mobile-bottom-hidden":"")+(navHidden?" auto-hide-nav":"")+(menuOpen?" bb-behind-menu":"")} aria-label="Main navigation">
@@ -1258,10 +1258,10 @@ export default function BlumbookApp({forceDemo=false}:{forceDemo?:boolean}={}) {
     />}
 
     {authOpen&&<Modal close={()=>setAuthOpen(false)}>
-      <div className="auth-dialog"><button className="auth-close icon-button" aria-label="Close" onClick={()=>setAuthOpen(false)}><X size={22}/></button><img src="/logo.svg" alt="Blumbook"/><h2>{signUp?"Join Blumbook":"Welcome back"}</h2><p>{signUp?"Every story belongs here.":"Your community is waiting for you."}</p>
+      <div className="auth-dialog"><button className="auth-close icon-button" aria-label="Close" onClick={()=>setAuthOpen(false)}><X size={22}/></button><img src="/logo.svg" alt="SYBANO"/><h2>{signUp?"Join SYBANO":"Welcome back"}</h2><p>{signUp?"Every story belongs here.":"Your community is waiting for you."}</p>
       {!isCloudEnabled&&<div className="demo-alert">Demo mode: account details are not sent to a server. Connect Supabase for real sign-in.</div>}
       <form onSubmit={authSubmit}>{signUp&&<label>Full name<input required value={authName} onChange={(e)=>setAuthName(e.target.value)} placeholder="Your name" /></label>}<label>Email<input type="email" required value={authEmail} onChange={(e)=>setAuthEmail(e.target.value)} placeholder="you@example.com"/></label><label>Password<input type="password" minLength={6} required value={authPassword} onChange={(e)=>setAuthPassword(e.target.value)} placeholder="At least 6 characters"/></label><button disabled={busy} className="primary-btn full-btn">{busy?"Please wait...":signUp?"Create account":"Log in"}</button></form>
-      <button className="auth-switch" onClick={()=>setSignUp(!signUp)}>{signUp?"Already have an account? Log in":"New to Blumbook? Sign up"}</button></div>
+      <button className="auth-switch" onClick={()=>setSignUp(!signUp)}>{signUp?"Already have an account? Log in":"New to SYBANO? Sign up"}</button></div>
     </Modal>}
 
 
@@ -1282,7 +1282,7 @@ export default function BlumbookApp({forceDemo=false}:{forceDemo?:boolean}={}) {
       <div className="dialog-head"><button className="icon-button" onClick={()=>setProfileReport(null)} aria-label="Close"><X size={21}/></button><strong>Report @{profileReport.username}</strong></div>
       <form className="profile-dialog-body" onSubmit={submitProfileReport}>
         <div className="profile-dialog-emblem"><Flag size={25}/></div>
-        <h3>Help keep Blumbook safe.</h3>
+        <h3>Help keep SYBANO safe.</h3>
         <p>Choose the main reason. Reports are private, but a staffed review team is not operational yet.</p>
         <label>Reason<select value={reportReason} onChange={e=>setReportReason(e.target.value)}>{["Spam","Harassment","Hate","Violence","Impersonation","Other"].map(x=><option key={x}>{x}</option>)}</select></label>
         {(!isCloudEnabled||!cloudUserId)&&<div className="profile-info-note">Reporting requires a signed-in account and the Phase 3 database migration.</div>}
