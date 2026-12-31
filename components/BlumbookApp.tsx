@@ -864,33 +864,33 @@ export default function SYBANOApp({forceDemo=false}:{forceDemo?:boolean}={}) {
           <nav className="simple-drawer-links" aria-label="More places">
             <section className="simple-drawer-section" aria-label="Your space">
               <h3 className="simple-drawer-section-title">{menuLabel("YOUR SPACE","NAKA")}</h3>
-              <button aria-current={view==="profile"&&activeProfile.id===me.id?"page":undefined} onClick={()=>openProfile(me.id)}><UserRound size={21}/><span>{menuLabel("My Profile","Bayanan kaina")}</span></button>
-              <button aria-current={view==="bookmarks"?"page":undefined} onClick={()=>navigate("bookmarks")}><Bookmark size={21}/><span>{tr("Bookmarks")}</span></button>
-              <button aria-current={view==="planner"?"page":undefined} onClick={()=>navigate("planner")}><FilePenLine size={21}/><span>{menuLabel("Drafts & Scheduled Posts","Rubutun ajiya da jadawali")}</span></button>
-              <button aria-current={view==="lists"?"page":undefined} onClick={()=>navigate("lists")}><List size={21}/><span>{menuLabel("My Lists","Jerin abubuwana")}</span></button>
+              <button aria-current={view==="profile"&&activeProfile.id===me.id?"page":undefined} onClick={()=>openProfile(me.id)}><span className="drawer-icon-wrap"><UserRound size={21}/></span><span>{menuLabel("My Profile","Bayanan kaina")}</span></button>
+              <button aria-current={view==="bookmarks"?"page":undefined} onClick={()=>navigate("bookmarks")}><span className="drawer-icon-wrap"><Bookmark size={21}/></span><span>{tr("Bookmarks")}</span></button>
+              <button aria-current={view==="planner"?"page":undefined} onClick={()=>navigate("planner")}><span className="drawer-icon-wrap"><FilePenLine size={21}/></span><span>{menuLabel("Drafts & Scheduled Posts","Rubutun ajiya da jadawali")}</span></button>
+              <button aria-current={view==="lists"?"page":undefined} onClick={()=>navigate("lists")}><span className="drawer-icon-wrap"><List size={21}/></span><span>{menuLabel("My Lists","Jerin abubuwana")}</span></button>
             </section>
             <section className="simple-drawer-section" aria-label="Community and discovery">
               <h3 className="simple-drawer-section-title">{menuLabel("COMMUNITY & DISCOVERY","AL’UMMA DA BINCIKE")}</h3>
-              <button aria-current={view==="communities"?"page":undefined} onClick={()=>navigate("communities")}><UsersRound size={21}/><span>Bloom Circles</span></button>
-              <button aria-current={view==="opportunities"?"page":undefined} onClick={()=>navigate("opportunities")}><Handshake size={21}/><span>Bloom Opportunities</span><small className="drawer-feature-badge drawer-badge-new">New</small></button>
-              <button aria-current={view==="clips"?"page":undefined} onClick={()=>navigate("clips")}><Play size={21}/><span>SYBANO Clips</span></button>
-              <button aria-current={view==="stories"?"page":undefined} onClick={()=>navigate("stories")}><ImagePlus size={21}/><span>{menuLabel("Stories","Labarai")}</span></button>
-              <button aria-current={view==="live"?"page":undefined} onClick={()=>navigate("live")}><Radio size={21}/><span>Live Sessions</span></button>
-              <button aria-current={view==="polls"?"page":undefined} onClick={()=>navigate("polls")}><Vote size={21}/><span>Polls</span></button>
+              <button aria-current={view==="communities"?"page":undefined} onClick={()=>navigate("communities")}><span className="drawer-icon-wrap"><UsersRound size={21}/></span><span>Bloom Circles</span></button>
+              <button aria-current={view==="opportunities"?"page":undefined} onClick={()=>navigate("opportunities")}><span className="drawer-icon-wrap"><Handshake size={21}/></span><span>Bloom Opportunities</span><small className="drawer-feature-badge drawer-badge-new">New</small></button>
+              <button aria-current={view==="clips"?"page":undefined} onClick={()=>navigate("clips")}><span className="drawer-icon-wrap"><Play size={21}/></span><span>SYBANO Clips</span></button>
+              <button aria-current={view==="stories"?"page":undefined} onClick={()=>navigate("stories")}><span className="drawer-icon-wrap"><ImagePlus size={21}/></span><span>{menuLabel("Stories","Labarai")}</span></button>
+              <button aria-current={view==="live"?"page":undefined} onClick={()=>navigate("live")}><span className="drawer-icon-wrap"><Radio size={21}/></span><span>Live Sessions</span></button>
+              <button aria-current={view==="polls"?"page":undefined} onClick={()=>navigate("polls")}><span className="drawer-icon-wrap"><Vote size={21}/></span><span>Polls</span></button>
             </section>
             <section className="simple-drawer-section" aria-label="Creator tools">
               <h3 className="simple-drawer-section-title">{menuLabel("CREATOR TOOLS","KAYAN MASU ƘIRƘIRA")}</h3>
-              <button aria-current={view==="creator"?"page":undefined} onClick={()=>navigate("creator")}><ChartNoAxesCombined size={21}/><span>{tr("Creator Studio")}</span></button>
-              <button aria-current={view==="ai"?"page":undefined} onClick={()=>navigate("ai")}><Sparkles size={21}/><span>SYBANO AI</span><small className="drawer-feature-badge drawer-badge-ai">AI</small></button>
-              <button aria-current={view==="verification"||view==="premium"?"page":undefined} onClick={()=>navigate("verification")}><ShieldCheck size={21}/><span>{menuLabel("Verification & Premium","Tabbatarwa da Premium")}</span><small className="drawer-feature-badge drawer-badge-crown"><Crown size={13}/></small></button>
-              <button aria-current={view==="earnings"?"page":undefined} onClick={()=>navigate("earnings")}><Wallet size={21}/><span>{menuLabel("Creator Earnings","Kuɗin masu ƙirƙira")}</span><small className="simple-drawer-beta">{menuLabel("Planned","Ana shiryawa")}</small></button>
+              <button aria-current={view==="creator"?"page":undefined} onClick={()=>navigate("creator")}><span className="drawer-icon-wrap"><ChartNoAxesCombined size={21}/></span><span>{tr("Creator Studio")}</span></button>
+              <button aria-current={view==="ai"?"page":undefined} onClick={()=>navigate("ai")}><span className="drawer-icon-wrap"><Sparkles size={21}/></span><span>SYBANO AI</span><small className="drawer-feature-badge drawer-badge-ai">AI</small></button>
+              <button aria-current={view==="verification"||view==="premium"?"page":undefined} onClick={()=>navigate("verification")}><span className="drawer-icon-wrap"><ShieldCheck size={21}/></span><span>{menuLabel("Verification & Premium","Tabbatarwa da Premium")}</span><small className="drawer-feature-badge drawer-badge-crown"><Crown size={13}/></small></button>
+              <button aria-current={view==="earnings"?"page":undefined} onClick={()=>navigate("earnings")}><span className="drawer-icon-wrap"><Wallet size={21}/></span><span>{menuLabel("Creator Earnings","Kuɗin masu ƙirƙira")}</span><small className="simple-drawer-beta">{menuLabel("Planned","Ana shiryawa")}</small></button>
             </section>
             <section className="simple-drawer-section" aria-label="Account and support">
               <h3 className="simple-drawer-section-title">{menuLabel("ACCOUNT & SUPPORT","ASUSU DA TAIMAKO")}</h3>
-              <button aria-current={view==="settings"&&!settingsPanel?"page":undefined} onClick={()=>navigate("settings")}><Settings size={21}/><span>{tr("Settings")}</span></button>
-              <button aria-current={view==="settings"&&settingsPanel==="privacy"?"page":undefined} onClick={()=>{navigate("settings");setSettingsPanel("privacy");}}><ShieldCheck size={21}/><span>{menuLabel("Privacy & Safety","Sirri da tsaro")}</span></button>
-              <button aria-current={view==="help"?"page":undefined} onClick={()=>navigate("help")}><CircleHelp size={21}/><span>{tr("Help Center")}</span></button>
-              <button onClick={()=>void inviteFriends()}><UserRoundPlus size={21}/><span>{menuLabel("Invite Friends","Gayyaci abokai")}</span></button>
+              <button aria-current={view==="settings"&&!settingsPanel?"page":undefined} onClick={()=>navigate("settings")}><span className="drawer-icon-wrap"><Settings size={21}/></span><span>{tr("Settings")}</span></button>
+              <button aria-current={view==="settings"&&settingsPanel==="privacy"?"page":undefined} onClick={()=>{navigate("settings");setSettingsPanel("privacy");}}><span className="drawer-icon-wrap"><ShieldCheck size={21}/></span><span>{menuLabel("Privacy & Safety","Sirri da tsaro")}</span></button>
+              <button aria-current={view==="help"?"page":undefined} onClick={()=>navigate("help")}><span className="drawer-icon-wrap"><CircleHelp size={21}/></span><span>{tr("Help Center")}</span></button>
+              <button onClick={()=>void inviteFriends()}><span className="drawer-icon-wrap"><UserRoundPlus size={21}/></span><span>{menuLabel("Invite Friends","Gayyaci abokai")}</span></button>
             </section>
           </nav>
           <section className="simple-drawer-preferences">
