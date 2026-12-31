@@ -2552,3 +2552,114 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .chat-send button { background:var(--text) !important; color:var(--bg) !important; }
 .post-actions .liked,.post-actions .liked:hover,.post-actions .reposted,.post-actions .reposted:hover { color:var(--text) !important; }
 ::selection { background:var(--text); color:var(--bg); }
+
+
+/* SYBANO theme consistency: keep every feature surface bound to the active theme. */
+:root[data-theme="dark"] .opp-head,
+:root[data-theme="dark"] .live-hero,
+:root[data-theme="dark"] .studio-top,
+:root[data-theme="dark"] .scheduler-top,
+:root[data-theme="dark"] .dm-top,
+:root[data-theme="dark"] .notify-head,
+:root[data-theme="dark"] .ai-hero,
+:root[data-theme="dark"] .clips-head,
+:root[data-theme="dark"] .polls-head {
+  background:var(--surface)!important;
+  border-color:var(--line)!important;
+}
+:root[data-theme="dark"] .opp-head h2,
+:root[data-theme="dark"] .live-hero h2,
+:root[data-theme="dark"] .studio-top h2,
+:root[data-theme="dark"] .scheduler-top h2,
+:root[data-theme="dark"] .notify-head h2,
+:root[data-theme="dark"] .ai-hero h2,
+:root[data-theme="dark"] .clips-head h2,
+:root[data-theme="dark"] .polls-head h2,
+:root[data-theme="dark"] .opp-head p,
+:root[data-theme="dark"] .live-hero p,
+:root[data-theme="dark"] .studio-top p,
+:root[data-theme="dark"] .scheduler-top p,
+:root[data-theme="dark"] .notify-head p,
+:root[data-theme="dark"] .ai-hero p {
+  color:var(--text)!important;
+}
+:root[data-theme="dark"] .opp-card,
+:root[data-theme="dark"] .live-card,
+:root[data-theme="dark"] .studio-panel,
+:root[data-theme="dark"] .poll-card,
+:root[data-theme="dark"] .dm-thread,
+:root[data-theme="dark"] .notify-row,
+:root[data-theme="dark"] .ai-output,
+:root[data-theme="dark"] .clip-empty {
+  background:var(--surface)!important;
+  color:var(--text)!important;
+  border-color:var(--line)!important;
+  box-shadow:none!important;
+}
+:root[data-theme="dark"] .opp-filters,
+:root[data-theme="dark"] .notify-filters,
+:root[data-theme="dark"] .ai-tabs {
+  border-color:var(--line)!important;
+}
+:root[data-theme="dark"] .opp-filters button,
+:root[data-theme="dark"] .notify-filters button,
+:root[data-theme="dark"] .ai-tabs button,
+:root[data-theme="dark"] .ai-starters button {
+  background:var(--surface2)!important;
+  color:var(--text)!important;
+  border-color:var(--line)!important;
+}
+:root[data-theme="dark"] .opp-filters button.active,
+:root[data-theme="dark"] .notify-filters button.selected,
+:root[data-theme="dark"] .ai-tabs button.active {
+  background:var(--text)!important;
+  color:var(--bg)!important;
+  border-color:var(--text)!important;
+}
+:root[data-theme="dark"] .opp-search input,
+:root[data-theme="dark"] .dm-search input,
+:root[data-theme="dark"] .ai-form textarea,
+:root[data-theme="dark"] .studio-form textarea,
+:root[data-theme="dark"] .schedule-form input,
+:root[data-theme="dark"] .schedule-form textarea {
+  background:var(--surface2)!important;
+  color:var(--text)!important;
+  border-color:var(--line)!important;
+}
+:root[data-theme="dark"] .studio-metrics>div,
+:root[data-theme="dark"] .studio-chart,
+:root[data-theme="dark"] .dm-chat,
+:root[data-theme="dark"] .dm-history,
+:root[data-theme="dark"] .feature-disclaimer {
+  background:var(--surface2)!important;
+  color:var(--text)!important;
+  border-color:var(--line)!important;
+  box-shadow:none!important;
+}
+:root[data-theme="dark"] .studio-metrics strong,
+:root[data-theme="dark"] .schedule-date {
+  color:var(--text)!important;
+}
+:root[data-theme="dark"] .notify-row.unread,
+:root[data-theme="dark"] .dm-thread:hover {
+  background:var(--surface2)!important;
+  border-color:var(--line)!important;
+}
+:root[data-theme="dark"] .blum-clips-page,
+:root[data-theme="dark"] .clip-stack,
+:root[data-theme="dark"] .blum-clip {
+  background:var(--bg)!important;
+  color:var(--text)!important;
+}
+:root[data-theme="light"] .blum-clips-page,
+:root[data-theme="light"] .clip-stack,
+:root[data-theme="light"] .blum-clip {
+  background:var(--bg)!important;
+  color:var(--text)!important;
+}
+:root[data-theme="light"] .profile-banner {
+  background:var(--surface2)!important;
+}
+:root[data-theme="dark"] .profile-banner {
+  background:var(--surface2)!important;
+}
