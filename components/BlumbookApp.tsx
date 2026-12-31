@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
   ArrowLeft, ArrowRight, Bell, Bookmark, Check, CheckCircle2, ChevronDown, Compass, Ellipsis,
-  Feather, Heart, Home, ImagePlus, LogIn, LogOut, Mail, Menu, MessageCircle, MoreHorizontal,
+  Feather, Heart, Home, ImagePlus, LogIn, LogOut, Mail, Menu, MessageCircle, MoreHorizontal, Eye, Clapperboard, ChartNoAxesColumnIncreasing, RadioTower, BadgeCheck,
   Plus, Repeat2, Search, Send, Settings, Share2, ShieldCheck, Smile, Sparkles, Sun, Moon, Crown, List, Radio, ChartNoAxesCombined, CircleHelp, CalendarDays, Wallet, Vote, FilePenLine, MapPin, Pin, UserRound,
   UserRoundPlus, UsersRound, Accessibility, Link2, LockKeyhole, Languages, Download, Type, Handshake, Ban, Flag, Copy, Video, Play, type LucideIcon, X
 } from "lucide-react";
@@ -46,12 +46,12 @@ const NAV: { id: View; label: string; Icon: LucideIcon }[] = [
   { id: "messages", label: "Messages", Icon: Mail },
   { id: "communities", label: "Communities", Icon: UsersRound },
   { id: "opportunities", label: "Opportunities", Icon: Handshake },
-  { id: "clips", label: "SYBANO Clips", Icon: Play },
-  { id: "polls", label: "Polls", Icon: ChartNoAxesCombined },
-  { id: "live", label: "Live", Icon: Radio },
+  { id: "clips", label: "SYBANO Clips", Icon: Clapperboard },
+  { id: "polls", label: "Polls", Icon: ChartNoAxesColumnIncreasing },
+  { id: "live", label: "Live", Icon: RadioTower },
   { id: "ai", label: "SYBANO AI", Icon: Sparkles },
   { id: "schedule", label: "Scheduled", Icon: CalendarDays },
-  { id: "verification", label: "Creator Access", Icon: ShieldCheck },
+  { id: "verification", label: "Creator Access", Icon: BadgeCheck },
   { id: "bookmarks", label: "Bookmarks", Icon: Bookmark },
   { id: "profile", label: "Profile", Icon: UserRound },
   { id: "settings", label: "Settings", Icon: Settings },
@@ -118,7 +118,7 @@ function PostCard({
         <button aria-label="Reply" onClick={() => onReply(post)}><MessageCircle size={18}/><span>{shortCount(post.replies)}</span></button>
         <button className={post.reposted ? "reposted" : ""} aria-label="Repost" onClick={() => onRepost(post)}><Repeat2 size={18}/><span>{shortCount(post.reposts)}</span></button>
         <button className={post.liked ? "liked" : ""} aria-label={post.liked?"Unlike post":"Like post"} onClick={() => onLike(post)}><LikeBurst liked={Boolean(post.liked)} size={18}/><span>{shortCount(post.likes)}</span></button>
-        {isDemo&&<button aria-label="Sample views (demo only)" onClick={() => onReply(post)}><span className="view-icon">▥</span><span>{shortCount(post.views)}</span></button>}
+        {isDemo&&<button aria-label="Sample views (demo only)" onClick={() => onReply(post)}><Eye size={18}/><span>{shortCount(post.views)}</span></button>}
         <div className="post-end-actions">
           <button className={post.bookmarked ? "bookmarked" : ""} aria-label="Bookmark" onClick={() => onBookmark(post)}><Bookmark size={18} fill={post.bookmarked ? "currentColor" : "none"}/></button>
           <button aria-label="Share" onClick={() => onShare(post)}><Share2 size={18}/></button>
@@ -154,7 +154,7 @@ export default function SYBANOApp({forceDemo=false}:{forceDemo?:boolean}={}) {
   const [language,setLanguage] = useState<AppLanguage>("en");
   const tr=(key:Parameters<typeof translate>[0])=>translate(key,language);
   const menuLabel=(en:string,ha:string)=>language==="ha"?ha:en;
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>("light");
   const [themeLoaded, setThemeLoaded] = useState(false);
   const [settingsPanel, setSettingsPanel] = useState<SettingsPanel | null>(null);
   const [settingsSearch, setSettingsSearch] = useState("");
@@ -167,8 +167,8 @@ export default function SYBANOApp({forceDemo=false}:{forceDemo?:boolean}={}) {
     try{const m=JSON.parse(window.localStorage.getItem("blumbook-muted")||"[]");if(Array.isArray(m))setMutedAuthors(m.filter(x=>typeof x==="string"));}catch{}
     try{const b=JSON.parse(window.localStorage.getItem("blumbook-hidden-accounts")||"[]");if(Array.isArray(b))setBlockedAuthors(b.filter(x=>typeof x==="string"));}catch{}
     try{const a=JSON.parse(window.localStorage.getItem("blumbook-profile-alerts")||"[]");if(Array.isArray(a))setProfileAlerts(a.filter(x=>typeof x==="string"));}catch{}
-    const saved = window.localStorage.getItem("blumbook-theme");
-    if (saved === "light") setTheme("light");
+    // SYBANO now opens in the clean light appearance by default.
+    setTheme("light");
     const savedPrefs = window.localStorage.getItem("blumbook-notification-prefs");
     if (savedPrefs) { try { const p = JSON.parse(savedPrefs); setNotifyPrefs({likes:p.likes!==false,follows:p.follows!==false,replies:p.replies!==false}); } catch {} }
     setCompactText(window.localStorage.getItem("blumbook-compact-text") === "true");
