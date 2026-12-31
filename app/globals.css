@@ -3669,3 +3669,38 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
     box-shadow:inset 3px 0 #1D9BF0!important;
   }
 }
+
+
+/* Compact feature badges matching the SYBANO futuristic drawer concept */
+.drawer-feature-badge {
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+  min-width:25px;height:22px;padding:0 8px;margin-left:5px;
+  border-radius:999px;font-size:10px!important;font-weight:850!important;
+  line-height:1;letter-spacing:.15px;white-space:nowrap;
+}
+.drawer-badge-ai {
+  color:#eaf7ff!important;background:linear-gradient(135deg,#087ed0,#1D9BF0)!important;
+  border:1px solid rgba(112,202,255,.42)!important;
+  box-shadow:0 3px 10px rgba(29,155,240,.2);
+}
+.drawer-badge-new {
+  color:#fff!important;background:linear-gradient(135deg,#087ed0,#1D9BF0)!important;
+  border:1px solid rgba(112,202,255,.42)!important;
+  box-shadow:0 3px 10px rgba(29,155,240,.2);
+}
+.drawer-badge-crown {
+  width:25px;min-width:25px;height:25px;padding:0;
+  color:#ffc83d!important;background:rgba(255,190,35,.10)!important;
+  border:1px solid rgba(255,190,35,.52)!important;
+  box-shadow:0 0 12px rgba(255,190,35,.10);
+}
+.drawer-badge-crown svg {width:14px;height:14px;stroke-width:2.2;}
+@media(max-width:700px) {
+  .simple-drawer-links .simple-drawer-section>button .drawer-feature-badge {
+    margin-left:5px;min-width:25px;height:22px;padding-inline:8px;
+    font-size:10px!important;
+  }
+  .simple-drawer-links .simple-drawer-section>button .drawer-badge-crown {
+    width:25px;height:25px;min-width:25px;padding:0;
+  }
+}
