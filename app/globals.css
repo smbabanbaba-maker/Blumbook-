@@ -3704,3 +3704,33 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
     width:25px;height:25px;min-width:25px;padding:0;
   }
 }
+
+
+/* SYBANO drawer badge colors: blue AI/New, gold Premium crown */
+@media (max-width:700px) {
+  :root[data-theme="dark"] .simple-drawer-links .simple-drawer-section>button .drawer-badge-ai,
+  :root[data-theme="dark"] .simple-drawer-links .simple-drawer-section>button .drawer-badge-new {
+    display:inline-flex!important;align-items:center;justify-content:center;
+    color:#ffffff!important;
+    background:linear-gradient(135deg,#087ed0 0%,#1D9BF0 55%,#48b8ff 100%)!important;
+    border:1px solid rgba(125,207,255,.7)!important;
+    box-shadow:0 0 12px rgba(29,155,240,.28),inset 0 1px rgba(255,255,255,.25)!important;
+    text-shadow:0 1px 2px rgba(0,0,0,.25);
+  }
+  :root[data-theme="dark"] .simple-drawer-links .simple-drawer-section>button .drawer-badge-crown {
+    display:inline-flex!important;align-items:center;justify-content:center;
+    color:#ffd45c!important;
+    background:linear-gradient(145deg,rgba(255,196,55,.18),rgba(130,83,0,.12))!important;
+    border:1px solid rgba(255,205,75,.72)!important;
+    box-shadow:0 0 13px rgba(255,190,35,.2),inset 0 1px rgba(255,255,255,.12)!important;
+  }
+  :root[data-theme="dark"] .simple-drawer-links .simple-drawer-section>button .drawer-badge-crown svg {
+    color:#ffd45c!important;stroke:#ffd45c!important;
+    filter:drop-shadow(0 0 4px rgba(255,205,75,.35));
+  }
+  :root[data-theme="dark"] .simple-drawer-links .simple-drawer-section>button .drawer-badge-ai,
+  :root[data-theme="dark"] .simple-drawer-links .simple-drawer-section>button .drawer-badge-new {
+    min-width:31px!important;height:23px!important;padding:0 9px!important;
+    border-radius:999px!important;font-size:10px!important;font-weight:900!important;
+  }
+}
