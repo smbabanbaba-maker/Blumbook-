@@ -2447,3 +2447,66 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
  .story-circle{transition:transform .2s ease,box-shadow .2s ease;}
  .story-tile:hover .story-circle{transform:translateY(-2px);box-shadow:0 7px 18px rgba(8,120,249,.14);}
 }
+
+
+/* SYBANO digital workspace surfaces — consistent across every product area */
+.opp-root,.blum-live-page,.studio-plus,.blum-scheduler,.dm-app,.notify-app,.blum-ai,.blum-clips-page,.polls-panel{
+  color:#101828;
+}
+.opp-head,.live-hero,.studio-top,.scheduler-top,.dm-top,.notify-head,.ai-hero,.clips-head,.polls-head{
+  border-bottom:1px solid #E8EEF5;padding:22px 20px 18px;
+  background:linear-gradient(145deg,#FFFFFF 0%,#F7FBFF 100%);
+}
+.opp-head h2,.live-hero h2,.studio-top h2,.scheduler-top h2,.notify-head h2,.ai-hero h2,.clips-head h2,.polls-head h2{
+  color:#101828;letter-spacing:-.045em;font-weight:820;
+}
+.opp-head p,.live-hero p,.studio-top p,.scheduler-top p,.notify-head p,.ai-hero p{
+  color:#667085;line-height:1.65;
+}
+.opp-card,.live-card,.studio-panel,.poll-card,.dm-thread,.notify-row,.ai-output,.clip-empty{
+  border:1px solid #E8EEF5!important;border-radius:18px!important;background:#FFFFFF!important;
+  box-shadow:0 5px 20px rgba(16,24,40,.035);
+}
+.opp-card,.live-card,.poll-card{margin:12px 16px;padding:17px;}
+.opp-card:hover,.live-card:hover,.poll-card:hover{border-color:#B9DCFF!important;box-shadow:0 10px 28px rgba(8,120,249,.075);}
+.opp-filters,.notify-filters,.ai-tabs{display:flex;gap:8px;overflow-x:auto;padding:13px 16px;border-bottom:1px solid #EEF2F6;scrollbar-width:none;}
+.opp-filters button,.notify-filters button,.ai-tabs button{
+  border:1px solid #E4EAF1;border-radius:999px;background:#FFFFFF;color:#475467;
+  padding:9px 14px;font-size:13px;font-weight:680;white-space:nowrap;
+}
+.opp-filters button.active,.notify-filters button.selected,.ai-tabs button.active{
+  color:#075FCB;background:#EAF4FF;border-color:#C7E3FF;
+}
+.opp-search input,.dm-search input,.ai-form textarea,.studio-form textarea,.schedule-form input,.schedule-form textarea{
+  border:1px solid #DCE4ED!important;border-radius:13px!important;background:#FFFFFF!important;color:#101828!important;
+}
+.opp-search input:focus,.dm-search input:focus,.ai-form textarea:focus,.studio-form textarea:focus,.schedule-form input:focus,.schedule-form textarea:focus{
+  border-color:#84CAFF!important;box-shadow:0 0 0 4px #0878F912!important;outline:none;
+}
+.primary-btn,.opp-form button,.live-create,.live-card-actions button,.studio-panel-head button,.schedule-form button,.ai-generate{
+  background:linear-gradient(120deg,#168BFF,#0868D7)!important;color:#FFFFFF!important;border:0!important;
+  border-radius:13px!important;box-shadow:0 5px 14px rgba(8,120,249,.16);
+}
+.studio-metrics>div{
+  border:1px solid #E8EEF5;border-radius:17px;background:linear-gradient(145deg,#FFFFFF,#F7FBFF);
+  padding:17px;box-shadow:0 5px 18px rgba(16,24,40,.03);
+}
+.studio-metrics strong{color:#075FCB;font-size:25px;letter-spacing:-.04em;}
+.studio-chart{background:#F8FBFF;border:1px solid #E8EEF5;border-radius:17px;padding:16px;}
+.notify-row{margin:8px 14px;padding:14px;border-radius:15px!important;text-align:left;}
+.notify-row.unread{background:#F1F8FF!important;border-color:#C7E3FF!important;}
+.dm-chat,.dm-history{background:#F8FAFC;border-color:#E8EEF5;}
+.dm-thread{padding:13px 14px;margin:7px 10px;}
+.dm-thread:hover{background:#F3F8FF!important;border-color:#C7E3FF!important;}
+.ai-output{padding:18px;line-height:1.7;}
+.ai-starters button{border:1px solid #DCEBFA;border-radius:14px;background:#F7FBFF;color:#175CD3;padding:12px;}
+.clip-stack{border-radius:22px;overflow:hidden;}
+.feature-disclaimer{background:#F7FAFC;border:1px solid #E8EEF5;border-radius:13px;color:#667085;padding:11px 13px;}
+.schedule-list,.schedule-entry-actions{border-color:#E8EEF5;}
+.schedule-date{color:#667085;}
+@media(max-width:700px){
+ .opp-head,.live-hero,.studio-top,.scheduler-top,.dm-top,.notify-head,.ai-hero,.clips-head,.polls-head{padding:18px 15px 15px;}
+ .opp-card,.live-card,.poll-card{margin:10px 10px;padding:14px;}
+ .studio-metrics{gap:9px;}
+ .studio-metrics>div{padding:13px;}
+}
