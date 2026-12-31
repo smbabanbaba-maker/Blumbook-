@@ -2663,3 +2663,77 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 :root[data-theme="dark"] .profile-banner {
   background:var(--surface2)!important;
 }
+
+
+/* Final profile-page theme correction: no fixed light surfaces in Dark mode. */
+:root[data-theme="dark"] .full-profile-page,
+:root[data-theme="dark"] .full-profile-page .main-column,
+:root[data-theme="dark"] .full-profile-content,
+:root[data-theme="dark"] .full-profile-tabs,
+:root[data-theme="dark"] .full-profile-top,
+:root[data-theme="dark"] .full-profile-header,
+:root[data-theme="dark"] .full-profile-posts {
+  background:var(--bg)!important;
+  color:var(--text)!important;
+  border-color:var(--line)!important;
+}
+:root[data-theme="dark"] .full-profile-page h1,
+:root[data-theme="dark"] .full-profile-page h2,
+:root[data-theme="dark"] .full-profile-page h3,
+:root[data-theme="dark"] .full-profile-page p,
+:root[data-theme="dark"] .full-profile-page strong,
+:root[data-theme="dark"] .full-profile-page span,
+:root[data-theme="dark"] .full-profile-page button {
+  color:inherit;
+}
+:root[data-theme="dark"] .full-profile-page .full-profile-name h2,
+:root[data-theme="dark"] .full-profile-page .full-profile-headline,
+:root[data-theme="dark"] .full-profile-page .full-profile-bio,
+:root[data-theme="dark"] .full-profile-page .full-profile-stats strong {
+  color:var(--text)!important;
+}
+:root[data-theme="dark"] .full-profile-page .full-profile-name>span,
+:root[data-theme="dark"] .full-profile-page .full-profile-meta,
+:root[data-theme="dark"] .full-profile-page .full-profile-stats,
+:root[data-theme="dark"] .full-profile-page .full-profile-pin-heading,
+:root[data-theme="dark"] .full-profile-page .full-profile-pin-actions button {
+  color:var(--muted)!important;
+}
+:root[data-theme="dark"] .full-profile-page .full-profile-top-actions>button {
+  background:var(--surface2)!important;
+  color:var(--text)!important;
+  border-color:var(--line)!important;
+}
+:root[data-theme="dark"] .full-profile-page .full-profile-top-actions>.profile-follow-primary {
+  background:var(--text)!important;
+  color:var(--bg)!important;
+  border-color:var(--text)!important;
+}
+:root[data-theme="dark"] .full-profile-page .full-profile-reply {
+  background:var(--bg)!important;
+  color:var(--text)!important;
+  border-color:var(--line)!important;
+}
+:root[data-theme="dark"] .full-profile-page .full-profile-reply:hover {
+  background:var(--surface2)!important;
+}
+:root[data-theme="dark"] .full-profile-page .full-profile-collaboration {
+  background:var(--surface2)!important;
+  color:var(--text)!important;
+  border-color:var(--line)!important;
+}
+:root[data-theme="dark"] .full-profile-page .full-profile-media-grid button {
+  background:var(--surface2)!important;
+}
+:root[data-theme="light"] .full-profile-page,
+:root[data-theme="light"] .full-profile-content,
+:root[data-theme="light"] .full-profile-tabs {
+  background:var(--bg)!important;
+  color:var(--text)!important;
+}
+:root[data-theme="light"] .full-profile-page .full-profile-name h2,
+:root[data-theme="light"] .full-profile-page .full-profile-headline,
+:root[data-theme="light"] .full-profile-page .full-profile-bio,
+:root[data-theme="light"] .full-profile-page .full-profile-stats strong {
+  color:var(--text)!important;
+}
