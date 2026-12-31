@@ -2737,3 +2737,182 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 :root[data-theme="light"] .full-profile-page .full-profile-stats strong {
   color:var(--text)!important;
 }
+
+
+/* SYBANO responsive app-wide theme lock: override legacy light-only component rules. */
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] .app-shell,
+:root[data-theme="dark"] .main-column,
+:root[data-theme="dark"] .sidebar {
+  background:var(--bg)!important;
+  color:var(--text)!important;
+  border-color:var(--line)!important;
+}
+:root[data-theme="dark"] .panel-title,
+:root[data-theme="dark"] .mobile-topbar,
+:root[data-theme="dark"] .mobile-bottom,
+:root[data-theme="dark"] .feed-tabs,
+:root[data-theme="dark"] .full-profile-tabs {
+  background:rgba(0,0,0,.96)!important;
+  color:var(--text)!important;
+  border-color:var(--line)!important;
+}
+:root[data-theme="dark"] .side-link,
+:root[data-theme="dark"] .side-link.active,
+:root[data-theme="dark"] .side-link:hover,
+:root[data-theme="dark"] .feed-tabs button,
+:root[data-theme="dark"] .feed-tabs button.selected {
+  background:transparent!important;
+  color:var(--text)!important;
+  border-color:var(--line)!important;
+  box-shadow:none!important;
+}
+:root[data-theme="dark"] .side-link:hover,
+:root[data-theme="dark"] .feed-tabs button:hover,
+:root[data-theme="dark"] .icon-button:hover {
+  background:var(--surface2)!important;
+}
+:root[data-theme="dark"] .home-status-strip,
+:root[data-theme="dark"] .post-card,
+:root[data-theme="dark"] .right-panel,
+:root[data-theme="dark"] .trend-row,
+:root[data-theme="dark"] .person-row,
+:root[data-theme="dark"] .full-profile-reply {
+  background:var(--bg)!important;
+  color:var(--text)!important;
+  border-color:var(--line)!important;
+  box-shadow:none!important;
+}
+:root[data-theme="dark"] .post-card:hover,
+:root[data-theme="dark"] .trend-row:hover,
+:root[data-theme="dark"] .person-row:hover {
+  background:var(--surface)!important;
+}
+:root[data-theme="dark"] .post-body,
+:root[data-theme="dark"] .author-name,
+:root[data-theme="dark"] .right-panel h3,
+:root[data-theme="dark"] .trend-row strong,
+:root[data-theme="dark"] .full-profile-page h2 {
+  color:var(--text)!important;
+}
+:root[data-theme="dark"] .post-handle,
+:root[data-theme="dark"] .post-actions,
+:root[data-theme="dark"] .trend-row small,
+:root[data-theme="dark"] .full-profile-name>span,
+:root[data-theme="dark"] .full-profile-stats,
+:root[data-theme="dark"] .full-profile-meta {
+  color:var(--muted)!important;
+}
+:root[data-theme="dark"] .search-input,
+:root[data-theme="dark"] .search-field,
+:root[data-theme="dark"] .top-search input {
+  background:var(--surface2)!important;
+  color:var(--text)!important;
+  border-color:var(--line)!important;
+}
+:root[data-theme="dark"] .search-input::placeholder,
+:root[data-theme="dark"] .search-field::placeholder,
+:root[data-theme="dark"] .top-search input::placeholder {
+  color:var(--muted)!important;
+}
+:root[data-theme="dark"] .post-sample-chip {
+  background:var(--surface2)!important;
+  color:var(--text)!important;
+  border-color:var(--line)!important;
+}
+:root[data-theme="dark"] .avatar {
+  border-color:var(--bg)!important;
+}
+:root[data-theme="dark"] .full-profile-tabs button {
+  color:var(--muted)!important;
+}
+:root[data-theme="dark"] .full-profile-tabs button.selected {
+  color:var(--text)!important;
+}
+:root[data-theme="dark"] .full-profile-tabs button.selected:after {
+  background:var(--text)!important;
+}
+:root[data-theme="dark"] .full-profile-page .full-profile-top-actions>button,
+:root[data-theme="dark"] .full-profile-top-actions>button {
+  background:var(--surface2)!important;
+  color:var(--text)!important;
+  border-color:var(--line)!important;
+}
+:root[data-theme="dark"] .full-profile-page .full-profile-top-actions>.profile-follow-primary,
+:root[data-theme="dark"] .full-profile-top-actions>.profile-follow-primary {
+  background:var(--text)!important;
+  color:var(--bg)!important;
+  border-color:var(--text)!important;
+}
+:root[data-theme="dark"] .full-profile-page .full-profile-content,
+:root[data-theme="dark"] .full-profile-content {
+  background:var(--bg)!important;
+  color:var(--text)!important;
+}
+:root[data-theme="dark"] .full-profile-page .full-profile-collaboration,
+:root[data-theme="dark"] .full-profile-collaboration {
+  background:var(--surface2)!important;
+  color:var(--text)!important;
+  border-color:var(--line)!important;
+}
+:root[data-theme="dark"] .full-profile-page .full-profile-reply,
+:root[data-theme="dark"] .full-profile-reply {
+  background:var(--bg)!important;
+  color:var(--text)!important;
+  border-color:var(--line)!important;
+}
+:root[data-theme="dark"] .full-profile-page .full-profile-reply:hover,
+:root[data-theme="dark"] .full-profile-reply:hover {
+  background:var(--surface2)!important;
+}
+:root[data-theme="dark"] .full-profile-page .full-profile-media-grid button,
+:root[data-theme="dark"] .full-profile-media-grid button {
+  background:var(--surface2)!important;
+}
+:root[data-theme="dark"] .full-profile-page .full-profile-name h2,
+:root[data-theme="dark"] .full-profile-name h2,
+:root[data-theme="dark"] .full-profile-headline,
+:root[data-theme="dark"] .full-profile-bio,
+:root[data-theme="dark"] .full-profile-stats strong {
+  color:var(--text)!important;
+}
+:root[data-theme="dark"] .simple-drawer-shell,
+:root[data-theme="dark"] .simple-drawer-body,
+:root[data-theme="dark"] .simple-drawer-header {
+  background:var(--bg)!important;
+  color:var(--text)!important;
+  border-color:var(--line)!important;
+}
+:root[data-theme="dark"] .simple-drawer-section button,
+:root[data-theme="dark"] .simple-drawer-account,
+:root[data-theme="dark"] .simple-drawer-session {
+  color:var(--text)!important;
+}
+:root[data-theme="dark"] .simple-drawer-section button:hover,
+:root[data-theme="dark"] .simple-drawer-account:hover,
+:root[data-theme="dark"] .simple-drawer-session:hover {
+  background:var(--surface2)!important;
+}
+:root[data-theme="dark"] .simple-drawer-themes,
+:root[data-theme="dark"] .simple-drawer-preferences,
+:root[data-theme="dark"] .simple-drawer-language {
+  background:var(--surface)!important;
+  color:var(--text)!important;
+  border-color:var(--line)!important;
+}
+:root[data-theme="dark"] .simple-drawer-themes button.selected {
+  background:var(--text)!important;
+  color:var(--bg)!important;
+}
+:root[data-theme="light"] .panel-title,
+:root[data-theme="light"] .mobile-topbar,
+:root[data-theme="light"] .mobile-bottom,
+:root[data-theme="light"] .main-column,
+:root[data-theme="light"] .sidebar,
+:root[data-theme="light"] .home-status-strip,
+:root[data-theme="light"] .post-card,
+:root[data-theme="light"] .full-profile-content,
+:root[data-theme="light"] .full-profile-tabs {
+  background:var(--bg)!important;
+  color:var(--text)!important;
+}
