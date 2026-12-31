@@ -924,19 +924,30 @@ export default function SYBANOApp({forceDemo=false}:{forceDemo?:boolean}={}) {
         </>}
       </div>
 
-      {view === "home" && <section className="home-inline-composer" aria-label="Create a post">
-        <button className="home-inline-avatar" onClick={()=>isCloudEnabled&&!cloudUserId?setAuthOpen(true):openProfile(me.id)} aria-label="Open your profile"><Avatar profile={me} size="small"/></button>
-        <button className="home-inline-prompt" onClick={()=>openComposer("post")}>What&apos;s happening?</button>
-        <div className="home-inline-actions">
-          <button onClick={()=>openComposer("photo")} aria-label="Create photo post"><ImagePlus size={19}/><span>Photo</span></button>
-          <button onClick={()=>openComposer("video")} aria-label="Create video post"><Video size={19}/><span>Video</span></button>
-          <button className="home-inline-write" onClick={()=>openComposer("post")} aria-label="Write a post"><Feather size={18}/></button>
-        </div>
-      </section>}
-
       {(view === "home" || view === "stories") && <section className={view === "home" ? "home-status-strip" : "stories-destination"} aria-label="SYBANO stories">
         <StoriesRail compact={view === "home"} forceDemo={forceDemo} showcaseWhenEmpty userId={cloudUserId} profiles={allPeople} onSignIn={()=>setAuthOpen(true)} launchCreate={storyLaunch}/>
       </section>}
+
+      {view === "home" && <>
+        <section className="home-inline-composer" aria-label="Create a post">
+          <button className="home-inline-avatar" onClick={()=>isCloudEnabled&&!cloudUserId?setAuthOpen(true):openProfile(me.id)} aria-label="Open your profile"><Avatar profile={me} size="small"/></button>
+          <button className="home-inline-prompt" onClick={()=>openComposer("post")}>What&apos;s happening on SYBANO?</button>
+          <button className="home-inline-ai" onClick={()=>navigate("ai")} aria-label="Open SYBANO AI"><Sparkles size={17}/><span>AI</span></button>
+          <div className="home-inline-actions">
+            <button onClick={()=>openComposer("photo")} aria-label="Create photo post"><ImagePlus size={19}/><span>Photo</span></button>
+            <button onClick={()=>openComposer("video")} aria-label="Create video post"><Video size={19}/><span>Video</span></button>
+            <button onClick={()=>navigate("live")} aria-label="Open Live Sessions"><RadioTower size={19}/><span>Live</span></button>
+            <button onClick={()=>navigate("polls")} aria-label="Create a poll"><ChartNoAxesColumnIncreasing size={19}/><span>Poll</span></button>
+          </div>
+        </section>
+        <nav className="home-feature-shortcuts" aria-label="SYBANO features">
+          <button onClick={()=>navigate("communities")}><span className="home-shortcut-icon shortcut-circles"><UsersRound size={24}/></span><strong>Bloom<br/>Circles</strong></button>
+          <button onClick={()=>navigate("opportunities")}><span className="home-shortcut-icon shortcut-opportunities"><Handshake size={24}/></span><small>New</small><strong>Bloom<br/>Opportunities</strong></button>
+          <button onClick={()=>navigate("clips")}><span className="home-shortcut-icon shortcut-clips"><Clapperboard size={24}/></span><strong>SYBANO<br/>Clips</strong></button>
+          <button onClick={()=>navigate("ai")}><span className="home-shortcut-icon shortcut-ai"><Sparkles size={24}/></span><small>AI</small><strong>SYBANO<br/>AI</strong></button>
+          <button onClick={()=>navigate("verification")}><span className="home-shortcut-icon shortcut-premium"><Crown size={24}/></span><strong>Verification<br/>& Premium</strong></button>
+        </nav>
+      </>}
 
       {view === "home" && <section className="clean-home" aria-label="SYBANO home">
         {loadingCloud&&<div className="feed-skeleton" role="status" aria-label="Loading posts">{[0,1,2].map(i=><div key={i} className="skeleton-post"><span className="skeleton-avatar"/><div><i/><i/><i/></div></div>)}</div>}
