@@ -2533,3 +2533,22 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
  --tone-0:#FFFFFF;--tone-1:#F7F9F9;--tone-2:#EFF3F4;--tone-3:#D6DDE2;
  --tone-4:#86929B;--tone-5:#536471;--tone-6:#33424C;--tone-7:#0F1419;
 }
+
+
+/* SYBANO strict two-colour system: black and white only. */
+:root {
+  --brand:#FFFFFF; --brand-bright:#FFFFFF; --brand-strong:#D9D9D9; --brand-soft:rgba(255,255,255,.12); --brand-on:#000000;
+  --pink:#FFFFFF; --green:#FFFFFF; --danger:#FFFFFF; --premium:#FFFFFF; --verified:var(--text);
+  --like-soft:rgba(255,255,255,.12); --repost-soft:rgba(255,255,255,.12);
+}
+:root[data-theme="light"], :root:not([data-theme="dark"]) {
+  --brand:#000000; --brand-bright:#000000; --brand-strong:#333333; --brand-soft:rgba(0,0,0,.08); --brand-on:#FFFFFF;
+  --pink:#000000; --green:#000000; --danger:#000000; --premium:#000000; --verified:var(--text);
+  --like-soft:rgba(0,0,0,.08); --repost-soft:rgba(0,0,0,.08);
+}
+.primary-btn { background:var(--text) !important; color:var(--bg) !important; box-shadow:none !important; }
+.primary-btn:hover:not(:disabled) { background:var(--muted) !important; color:var(--bg) !important; }
+.follow-btn { background:var(--text) !important; color:var(--bg) !important; }
+.chat-send button { background:var(--text) !important; color:var(--bg) !important; }
+.post-actions .liked,.post-actions .liked:hover,.post-actions .reposted,.post-actions .reposted:hover { color:var(--text) !important; }
+::selection { background:var(--text); color:var(--bg); }
