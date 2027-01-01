@@ -4009,3 +4009,65 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   .home-feature-shortcuts>button strong {font-size:8.7px;}
   .home-inline-ai {padding-inline:8px;}
 }
+
+
+/* Clean Facebook-inspired SYBANO home: compact composer, stories, then feed */
+.home-facebook-composer {
+  display:flex;align-items:center;gap:12px;
+  padding:14px 16px;background:var(--bg);
+  border-bottom:1px solid var(--line);
+}
+.home-facebook-avatar {
+  flex:0 0 42px;width:42px;height:42px;border-radius:50%;
+  overflow:hidden;display:grid;place-items:center;
+}
+.home-facebook-prompt {
+  flex:1;min-width:0;height:43px;padding:0 16px;text-align:left;
+  border:1px solid var(--line);border-radius:24px;
+  color:var(--muted);background:var(--surface2);
+  font-size:14px;font-weight:550;
+}
+.home-facebook-photo {
+  flex:0 0 42px;width:42px;height:42px;display:grid;place-items:center;
+  border-radius:13px;color:#1D9BF0;background:var(--brand-soft);
+}
+.home-facebook-prompt:focus-visible,.home-facebook-photo:focus-visible {
+  outline:2px solid #1D9BF0;outline-offset:2px;
+}
+.home-status-strip .blum-stories {
+  padding:13px 13px 14px;background:var(--bg);
+  border-bottom:1px solid var(--line);
+}
+.home-status-strip .facebook-stories-row {gap:10px;padding:2px 1px 4px;}
+.home-status-strip .fb-story-card {
+  width:126px;flex-basis:126px;height:196px;min-height:196px;
+  border-radius:16px;border:1px solid var(--line);
+  box-shadow:0 3px 12px rgba(0,0,0,.09);
+}
+.home-status-strip .fb-story-card:hover {transform:translateY(-1px);}
+.home-status-strip .fb-story-profile-ring {
+  width:41px;height:41px;top:10px;left:10px;
+  border:3px solid #1D9BF0;
+  box-shadow:0 0 0 2px rgba(29,155,240,.18);
+}
+.home-status-strip .fb-story-name {left:10px;right:9px;bottom:11px;font-size:12px;}
+.home-status-strip .fb-story-create-badge {
+  background:#1D9BF0;border:3px solid var(--surface);
+  box-shadow:0 3px 10px rgba(29,155,240,.25);
+}
+.clean-home .post-card {
+  padding:16px 15px 13px;gap:11px;
+  border-bottom:1px solid var(--line);
+}
+.clean-home .post-actions {margin-top:13px;}
+.clean-home .post-actions>button {min-height:38px;border-radius:18px;}
+.clean-home .post-actions>button:hover {background:var(--brand-soft);}
+@media(max-width:700px) {
+  .home-facebook-composer {gap:10px;padding:12px 13px;}
+  .home-facebook-avatar {width:39px;height:39px;flex-basis:39px;}
+  .home-facebook-prompt {height:40px;padding:0 13px;font-size:13px;}
+  .home-facebook-photo {width:39px;height:39px;flex-basis:39px;}
+  .home-status-strip .blum-stories {padding:11px 10px 12px;}
+  .home-status-strip .fb-story-card {width:119px;flex-basis:119px;height:185px;min-height:185px;}
+  .clean-home .post-card {padding:14px 12px 12px;gap:10px;}
+}
