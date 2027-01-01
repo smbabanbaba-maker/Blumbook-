@@ -4271,3 +4271,110 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
     box-shadow:0 8px 22px rgba(29,155,240,.27)!important;
   }
 }
+
+
+/* SYBANO DIGITAL DESIGN SYSTEM — shared across every public app screen */
+:root[data-theme="dark"] {
+  color-scheme:dark;
+  --bg:#07090e;--surface:#10151e;--surface2:#151c27;--line:#273243;
+  --text:#f2f6fb;--muted:#9aa9ba;--subtext:#d5dfeb;
+  --brand:#1D9BF0;--brand-bright:#48b8ff;--brand-strong:#087ed0;
+  --brand-soft:rgba(29,155,240,.14);--brand-on:#ffffff;
+  --pink:#A78BFA;--green:#35c6a5;--danger:#ff647c;--premium:#F5B942;--verified:#1D9BF0;
+  --like-soft:rgba(167,139,250,.14);--repost-soft:rgba(29,155,240,.14);
+  --hover:#121b27;--veil:rgba(7,9,14,.94);--shadow:rgba(0,0,0,.38);
+  --tone-0:#07090e;--tone-1:#10151e;--tone-2:#151c27;--tone-3:#273243;
+  --tone-4:#617187;--tone-5:#9aa9ba;--tone-6:#d5dfeb;--tone-7:#f2f6fb;
+}
+:root[data-theme="light"],:root:not([data-theme="dark"]) {
+  color-scheme:light;
+  --bg:#F3F6FA;--surface:#FFFFFF;--surface2:#F8FAFD;--line:#E3E9F1;
+  --text:#202938;--muted:#667386;--subtext:#435166;
+  --brand:#1D9BF0;--brand-bright:#48b8ff;--brand-strong:#087ed0;
+  --brand-soft:rgba(29,155,240,.11);--brand-on:#ffffff;
+  --pink:#8B6BE8;--green:#159d7b;--danger:#d94e68;--premium:#B98213;--verified:#087ed0;
+  --like-soft:rgba(139,107,232,.12);--repost-soft:rgba(29,155,240,.11);
+  --hover:#EEF4FA;--veil:rgba(255,255,255,.95);--shadow:rgba(24,43,68,.09);
+  --tone-0:#F3F6FA;--tone-1:#FFFFFF;--tone-2:#F8FAFD;--tone-3:#E3E9F1;
+  --tone-4:#9aa7b8;--tone-5:#667386;--tone-6:#435166;--tone-7:#202938;
+}
+/* Consistent digital surfaces and controls across feature pages */
+.main-column {background:var(--bg)!important;color:var(--text);}
+.panel-title,.feed-tabs {
+  background:var(--veil)!important;border-color:var(--line)!important;
+  backdrop-filter:blur(18px);
+}
+.panel-title h2,.section-label {color:var(--text);}
+.side-link,.right-panel,.suggestion,.opp-card,.live-card,.poll-card,
+.studio-metrics>div,.scheduler-card,.notification-card,.thread-card,
+.settings-card,.profile-info-card {
+  border-color:var(--line);
+}
+.primary-btn,.follow-btn,.chat-send button {
+  background:linear-gradient(135deg,var(--brand-strong),var(--brand))!important;
+  color:#fff!important;border:1px solid rgba(72,184,255,.35)!important;
+  box-shadow:0 5px 16px rgba(29,155,240,.16)!important;
+}
+.primary-btn:hover:not(:disabled),.follow-btn:hover,.chat-send button:hover {
+  filter:brightness(1.07);box-shadow:0 7px 20px rgba(29,155,240,.22)!important;
+}
+input,textarea,select,.search-input,.composer-input {
+  accent-color:var(--brand);
+}
+input:focus,textarea:focus,select:focus {
+  border-color:var(--brand)!important;
+  box-shadow:0 0 0 3px var(--brand-soft)!important;outline:none;
+}
+a,.panel-link,.translate-action {color:var(--brand);}
+.icon-button:hover,.side-link:hover,.panel-link:hover {
+  color:var(--brand);background:var(--brand-soft);
+}
+.feed-tabs button.selected,.side-link.active {
+  color:var(--brand)!important;
+  border-color:var(--brand)!important;
+}
+.post-actions .liked {color:var(--pink)!important;}
+.post-actions .reposted {color:var(--brand)!important;}
+:root[data-theme="dark"] .right-panel,
+:root[data-theme="dark"] .opp-card,
+:root[data-theme="dark"] .live-card,
+:root[data-theme="dark"] .poll-card,
+:root[data-theme="dark"] .studio-metrics>div {
+  background:linear-gradient(155deg,#111a26,#0b111a)!important;
+  border:1px solid #26364a!important;
+  box-shadow:0 7px 20px rgba(0,0,0,.20),inset 0 1px rgba(255,255,255,.025);
+}
+:root[data-theme="light"] .right-panel,
+:root[data-theme="light"] .opp-card,
+:root[data-theme="light"] .live-card,
+:root[data-theme="light"] .poll-card,
+:root[data-theme="light"] .studio-metrics>div {
+  background:linear-gradient(155deg,#fff,#f8fafd)!important;
+  border:1px solid #e2e9f1!important;
+  box-shadow:0 5px 16px rgba(31,49,74,.055);
+}
+:root[data-theme="dark"] .mobile-topbar,
+:root[data-theme="dark"] .mobile-bottom {
+  background:rgba(7,9,14,.95)!important;border-color:#273243!important;
+}
+:root[data-theme="light"] .mobile-topbar,
+:root[data-theme="light"] .mobile-bottom {
+  background:rgba(255,255,255,.96)!important;border-color:#e3e9f1!important;
+}
+:root[data-theme="dark"] .mobile-bottom button.active,
+:root[data-theme="light"] .mobile-bottom button.active {
+  color:var(--brand)!important;
+}
+:root[data-theme="dark"] .floating-compose,
+:root[data-theme="light"] .floating-compose {
+  background:linear-gradient(135deg,#087ed0,#1D9BF0 65%,#48b8ff)!important;
+  color:#fff!important;box-shadow:0 8px 24px rgba(29,155,240,.25)!important;
+}
+@media(prefers-reduced-motion:no-preference) {
+  .primary-btn,.follow-btn,.icon-button,.side-link,.opp-card,.live-card,.poll-card,
+  .mobile-bottom button,.floating-compose {
+    transition:background .18s ease,border-color .18s ease,color .18s ease,
+      box-shadow .18s ease,transform .18s ease,filter .18s ease;
+  }
+  .opp-card:hover,.live-card:hover,.poll-card:hover {transform:translateY(-2px);}
+}
