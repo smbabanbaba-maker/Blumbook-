@@ -924,14 +924,14 @@ export default function SYBANOApp({forceDemo=false}:{forceDemo?:boolean}={}) {
         </>}
       </div>
 
+      {(view === "home" || view === "stories") && <section className={view === "home" ? "home-status-strip" : "stories-destination"} aria-label="SYBANO stories">
+        <StoriesRail compact={view === "home"} forceDemo={forceDemo} showcaseWhenEmpty userId={cloudUserId} profiles={allPeople} onSignIn={()=>setAuthOpen(true)} launchCreate={storyLaunch}/>
+      </section>}
+
       {view === "home" && <section className="home-facebook-composer" aria-label="Create a post">
         <button className="home-facebook-avatar" onClick={()=>isCloudEnabled&&!cloudUserId?setAuthOpen(true):openProfile(me.id)} aria-label="Open your profile"><Avatar profile={me} size="small"/></button>
         <button className="home-facebook-prompt" onClick={()=>openComposer("post")}>What&apos;s on your mind?</button>
         <button className="home-facebook-photo" onClick={()=>openComposer("photo")} aria-label="Add a photo"><ImagePlus size={23}/></button>
-      </section>}
-
-      {(view === "home" || view === "stories") && <section className={view === "home" ? "home-status-strip" : "stories-destination"} aria-label="SYBANO stories">
-        <StoriesRail compact={view === "home"} forceDemo={forceDemo} showcaseWhenEmpty userId={cloudUserId} profiles={allPeople} onSignIn={()=>setAuthOpen(true)} launchCreate={storyLaunch}/>
       </section>}
 
       {view === "home" && <section className="clean-home" aria-label="SYBANO home">
