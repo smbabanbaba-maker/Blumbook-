@@ -4706,3 +4706,100 @@ a,.panel-link,.translate-action {color:var(--brand);}
   .full-profile-stats strong {font-size:16px!important;}
   .full-profile-tabs {height:49px!important;}
 }
+
+
+/* Clear photo editing affordances and natural-colour image rendering */
+.avatar,.avatar img,.full-profile-edit .avatar,.full-profile-edit .avatar img {
+  filter:none!important;-webkit-filter:none!important;
+}
+.full-profile-edit {
+  background:linear-gradient(180deg,#111827 0%,#0d1420 100%)!important;
+}
+.full-profile-edit .edit-cover-preview {
+  position:relative!important;isolation:isolate!important;
+  background:#172235!important;
+}
+.full-profile-edit .edit-cover-preview>img {
+  z-index:0!important;display:block!important;
+  width:100%!important;height:100%!important;
+  object-fit:cover!important;object-position:center!important;
+  filter:none!important;-webkit-filter:none!important;opacity:1!important;
+}
+.full-profile-edit .edit-cover-preview:after {display:none!important;content:none!important;}
+.full-profile-edit .edit-image-icon {
+  position:absolute!important;z-index:3!important;
+  top:13px!important;right:13px!important;
+  width:43px!important;height:43px!important;min-height:43px!important;
+  padding:0!important;margin:0!important;
+  display:grid!important;place-items:center!important;
+  border-radius:50%!important;
+  color:#fff!important;
+  background:rgba(8,15,27,.88)!important;
+  border:1px solid rgba(117,190,255,.72)!important;
+  box-shadow:0 5px 16px rgba(0,0,0,.35),0 0 0 3px rgba(29,155,240,.13)!important;
+  cursor:pointer!important;backdrop-filter:blur(10px);
+}
+.full-profile-edit .edit-image-icon svg {width:19px!important;height:19px!important;}
+.full-profile-edit .edit-avatar-options {
+  margin-top:-42px!important;
+  align-items:flex-end!important;
+  gap:12px!important;
+}
+.full-profile-edit .edit-avatar-photo-wrap {
+  width:88px;height:88px;position:relative;flex:0 0 88px;
+}
+.full-profile-edit .edit-avatar-photo-wrap>.avatar-large {
+  width:88px!important;height:88px!important;margin:0!important;
+  filter:none!important;-webkit-filter:none!important;
+}
+.full-profile-edit .edit-avatar-photo-wrap>.avatar-large img {
+  filter:none!important;-webkit-filter:none!important;
+  object-fit:cover!important;opacity:1!important;
+}
+.full-profile-edit .edit-avatar-icon {
+  position:absolute!important;right:-3px!important;bottom:-3px!important;
+  width:32px!important;height:32px!important;min-height:32px!important;
+  padding:0!important;margin:0!important;
+  display:grid!important;place-items:center!important;
+  border-radius:50%!important;background:#1D9BF0!important;
+  color:#fff!important;border:3px solid #0d1420!important;
+  box-shadow:0 4px 12px rgba(29,155,240,.38)!important;
+  cursor:pointer!important;
+}
+.full-profile-edit .edit-avatar-icon svg {width:15px!important;height:15px!important;}
+.full-profile-edit .edit-photo-hint {
+  padding-bottom:10px!important;color:#a9b8ca!important;
+  font-size:11px!important;font-weight:600!important;
+}
+.full-profile-edit>label:not(.profile-collab-edit)>input,
+.full-profile-edit>label:not(.profile-collab-edit)>textarea {
+  background:#182231!important;border-color:#2b3b50!important;
+  color:#f4f7fb!important;
+}
+.full-profile-edit>label:not(.profile-collab-edit)>input:focus,
+.full-profile-edit>label:not(.profile-collab-edit)>textarea:focus {
+  background:#1a293a!important;
+}
+@media(max-width:700px) {
+  .full-profile-edit .edit-cover-preview {
+    height:145px!important;min-height:145px!important;
+  }
+  .full-profile-edit .edit-image-icon {
+    top:10px!important;right:10px!important;
+    width:39px!important;height:39px!important;min-height:39px!important;
+  }
+  .full-profile-edit .edit-avatar-options {
+    margin-top:-37px!important;gap:10px!important;
+  }
+  .full-profile-edit .edit-avatar-photo-wrap {
+    width:78px;height:78px;flex-basis:78px;
+  }
+  .full-profile-edit .edit-avatar-photo-wrap>.avatar-large {
+    width:78px!important;height:78px!important;
+  }
+  .full-profile-edit .edit-avatar-icon {
+    width:29px!important;height:29px!important;min-height:29px!important;
+    right:-2px!important;bottom:-2px!important;
+  }
+  .full-profile-edit .edit-photo-hint {font-size:10px!important;padding-bottom:8px!important;}
+}
