@@ -4803,3 +4803,44 @@ a,.panel-link,.translate-action {color:var(--brand);}
   }
   .full-profile-edit .edit-photo-hint {font-size:10px!important;padding-bottom:8px!important;}
 }
+
+
+/* X-inspired profile photo action sheet */
+.full-profile-edit .edit-photo-actions {
+  position:absolute!important;z-index:30!important;
+  top:50%!important;left:50%!important;transform:translate(-50%,-50%)!important;
+  width:min(250px,calc(100vw - 54px))!important;
+  padding:10px!important;display:flex!important;flex-direction:column!important;
+  gap:8px!important;border-radius:22px!important;
+  background:rgba(25,25,27,.97)!important;
+  border:1px solid rgba(255,255,255,.10)!important;
+  box-shadow:0 18px 55px rgba(0,0,0,.55)!important;
+  backdrop-filter:blur(22px);
+}
+.full-profile-edit .edit-photo-actions button {
+  width:100%!important;min-height:45px!important;
+  border:0!important;border-radius:999px!important;
+  background:#303033!important;color:#f5f7fa!important;
+  font-size:14px!important;font-weight:650!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  cursor:pointer!important;
+}
+.full-profile-edit .edit-photo-actions button:active {background:#3b3b40!important;}
+.full-profile-edit .edit-photo-actions button.remove {
+  color:#ff6b78!important;background:#29292c!important;
+}
+.full-profile-edit .edit-banner .edit-photo-actions {
+  top:50%!important;left:50%!important;
+}
+.full-profile-edit .edit-avatar-photo-wrap .edit-photo-actions {
+  top:calc(100% + 12px)!important;left:0!important;
+  transform:none!important;
+}
+.full-profile-edit .edit-avatar-icon {
+  z-index:4!important;
+}
+.full-profile-edit .edit-image-icon {
+  display:grid!important;place-items:center!important;
+}
+.full-profile-edit .edit-image-icon svg,
+.full-profile-edit .edit-avatar-icon svg {pointer-events:none;}
