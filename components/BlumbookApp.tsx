@@ -1310,11 +1310,14 @@ export default function SYBANOApp({forceDemo=false}:{forceDemo?:boolean}={}) {
       <form id="edit-profile-form" onSubmit={saveProfile} className="edit-form full-profile-edit">
         <div className="edit-banner edit-cover-preview">
           {editBannerPreview&&<img src={editBannerPreview} alt="Cover preview"/>}
-          <label className="edit-cover-upload"><ImagePlus size={18}/><span>Change cover</span><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={e=>pickProfileImage(e,"banner")} hidden/></label>
+          <label className="edit-cover-upload edit-image-icon" title="Change cover photo" aria-label="Change cover photo"><ImagePlus size={19}/><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={e=>pickProfileImage(e,"banner")} hidden/></label>
         </div>
         <div className="edit-avatar-options">
-          <Avatar profile={{...me,avatar_url:editAvatarPreview||me.avatar_url}} size="large"/>
-          <label><ImagePlus size={17}/> Change profile photo<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={e=>pickProfileImage(e,"avatar")} hidden/></label>
+          <div className="edit-avatar-photo-wrap">
+            <Avatar profile={{...me,avatar_url:editAvatarPreview||me.avatar_url}} size="large"/>
+            <label className="edit-avatar-icon" title="Change profile photo" aria-label="Change profile photo"><ImagePlus size={17}/><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={e=>pickProfileImage(e,"avatar")} hidden/></label>
+          </div>
+          <span className="edit-photo-hint">Tap the photo icon to update</span>
         </div>
         <label>Name<input required maxLength={50} value={editName} onChange={e=>setEditName(e.target.value)}/></label>
         <label>Bio<textarea maxLength={160} rows={3} value={editBio} onChange={e=>setEditBio(e.target.value)}/></label>
