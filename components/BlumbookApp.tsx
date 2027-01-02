@@ -1017,6 +1017,8 @@ export default function SYBANOApp({forceDemo=false}:{forceDemo?:boolean}={}) {
           <div className="full-profile-stats">
             <span><strong>{followCounts[activeProfile.id]?.following ?? (activeProfile.id===me.id?followed.length:0)}</strong> Following</span>
             <span><strong>{followCounts[activeProfile.id]?.followers ?? 0}</strong> Followers</span>
+            <span><strong>{profilePosts.length}</strong> Posts</span>
+            <span><strong>{profileMedia.length}</strong> Media</span>
           </div>
           {activeProfile.open_to_collab&&<button className="full-profile-collaboration" onClick={()=>activeProfile.id===me.id?openEdit():openCollab(activeProfile)}><Handshake size={16}/> Open to collaboration <ArrowRight size={15}/></button>}
           {blockedAuthors.includes(activeProfile.id)&&activeProfile.id!==me.id&&<div className="profile-info-note"><Ban size={17}/><span>Hidden on this device only.</span><button onClick={()=>toggleHidden(activeProfile)}>Unhide</button></div>}
