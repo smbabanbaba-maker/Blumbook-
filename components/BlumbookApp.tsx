@@ -239,6 +239,13 @@ export default function SYBANOApp({forceDemo=false}:{forceDemo?:boolean}={}) {
   const [editBannerFile,setEditBannerFile]=useState<File|null>(null);
   const [editAvatarPreview,setEditAvatarPreview]=useState("");
   const [editBannerPreview,setEditBannerPreview]=useState("");
+  const [photoPicker,setPhotoPicker]=useState<"avatar"|"banner"|null>(null);
+  const [removeAvatar,setRemoveAvatar]=useState(false);
+  const [removeBanner,setRemoveBanner]=useState(false);
+  const avatarLibraryRef=useRef<HTMLInputElement>(null);
+  const avatarCameraRef=useRef<HTMLInputElement>(null);
+  const bannerLibraryRef=useRef<HTMLInputElement>(null);
+  const bannerCameraRef=useRef<HTMLInputElement>(null);
   const [toast, setToast] = useState("");
   const [busy, setBusy] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -583,7 +590,7 @@ export default function SYBANOApp({forceDemo=false}:{forceDemo?:boolean}={}) {
     setMenuOpen(false);setEditName(me.display_name);setEditBio(me.bio);
     setEditHeadline(me.headline||"");setEditSkills((me.skills||[]).join(", "));
     setEditPortfolio(me.portfolio_url||"");setEditAvailable(Boolean(me.open_to_collab));
-    setEditLocation(me.location||"");setEditAvatarFile(null);setEditBannerFile(null);
+    setEditLocation(me.location||"");setEditAvatarFile(null);setEditBannerFile(null);setRemoveAvatar(false);setRemoveBanner(false);setPhotoPicker(null);
     setEditAvatarPreview(me.avatar_url||"");setEditBannerPreview(me.banner_url||"");
     setEditProfile(true);
   };
@@ -593,8 +600,9 @@ export default function SYBANOApp({forceDemo=false}:{forceDemo?:boolean}={}) {
       notify("Choose a JPG, PNG, WebP or GIF image under 5 MB.");return;
     }
     const preview=URL.createObjectURL(file);
-    if(kind==="avatar"){setEditAvatarFile(file);setEditAvatarPreview(preview);}
-    else {setEditBannerFile(file);setEditBannerPreview(preview);}
+    if(kind==="avatar"){setEditAvatarFile(file);setEditAvatarPreview(preview);setRemoveAvatar(false);}
+    else {setEditBannerFile(file);setEditBannerPreview(preview);setRemoveBanner(false);}
+    setPhotoPicker(null);e.target.value="";
   };
   const uploadProfileImage=async(file:File,kind:"avatar"|"banner",userId:string)=>{
     if(!supabase)return null;
@@ -613,10 +621,10 @@ export default function SYBANOApp({forceDemo=false}:{forceDemo?:boolean}={}) {
     setBusy(true);
     try {
       if(supabase&&cloudUserId){
-        const avatarUrl=editAvatarFile?await uploadProfileImage(editAvatarFile,"avatar",cloudUserId):me.avatar_url||null;
-        const bannerUrl=editBannerFile?await uploadProfileImage(editBannerFile,"banner",cloudUserId):me.banner_url||null;
+        const avatarUrl=removeAvatar?null:editAvatarFile?await uploadProfileImage(editAvatarFile,"avatar",cloudUserId):me.avatar_url||null;
+        const bannerUrl=removeBanner?null:editBannerFile?await uploadProfileImage(editBannerFile,"banner",cloudUserId):me.banner_url||null;
         const values:Record<string,string|null>={display_name:editName.trim(),bio:editBio.trim(),location:editLocation.trim(),avatar_url:avatarUrl};
-        if(editBannerFile)values.banner_url=bannerUrl;
+        if(editBannerFile||removeBanner)values.banner_url=bannerUrl;
         const {error}=await supabase.from("profiles").update(values).eq("id",cloudUserId);
         if(error)throw new Error(error.message+(editBannerFile?" — apply the Profile migration first.":""));
         const {error:extrasError}=await supabase.from("profile_extras").upsert({user_id:cloudUserId,headline:editHeadline.trim(),skills,portfolio_url:portfolio,open_to_collab:editAvailable});
@@ -625,7 +633,7 @@ export default function SYBANOApp({forceDemo=false}:{forceDemo?:boolean}={}) {
       } else {
         setMember({...me,display_name:editName.trim(),bio:editBio.trim(),location:editLocation.trim(),headline:editHeadline.trim(),skills,
           portfolio_url:portfolio,open_to_collab:editAvailable,
-          avatar_url:editAvatarPreview||me.avatar_url,banner_url:editBannerPreview||me.banner_url});
+          avatar_url:removeAvatar?null:editAvatarPreview||me.avatar_url,banner_url:removeBanner?null:editBannerPreview||me.banner_url});
       }
       setEditProfile(false);notify(isCloudEnabled?"Profile saved.":"Profile updated in preview mode.");
     }catch(err){notify(err instanceof Error?err.message:"Could not save profile.");}
@@ -1310,15 +1318,21 @@ export default function SYBANOApp({forceDemo=false}:{forceDemo?:boolean}={}) {
       <form id="edit-profile-form" onSubmit={saveProfile} className="edit-form full-profile-edit">
         <div className="edit-banner edit-cover-preview">
           {editBannerPreview&&<img src={editBannerPreview} alt="Cover preview"/>}
-          <label className="edit-cover-upload edit-image-icon" title="Change cover photo" aria-label="Change cover photo"><ImagePlus size={19}/><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={e=>pickProfileImage(e,"banner")} hidden/></label>
+          <button type="button" className="edit-image-icon" title="Edit cover photo" aria-label="Edit cover photo" onClick={()=>setPhotoPicker(photoPicker==="banner"?null:"banner")}><ImagePlus size={19}/></button>
+          {photoPicker==="banner"&&<div className="edit-photo-actions"><button type="button" onClick={()=>bannerLibraryRef.current?.click()}>Photo library</button><button type="button" onClick={()=>bannerCameraRef.current?.click()}>Camera</button><button type="button" className="remove" onClick={()=>{setEditBannerFile(null);setEditBannerPreview("");setRemoveBanner(true);setPhotoPicker(null);}}>Remove</button></div>}
         </div>
+        <input ref={bannerLibraryRef} type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={e=>pickProfileImage(e,"banner")} hidden/>
+        <input ref={bannerCameraRef} type="file" accept="image/*" capture="environment" onChange={e=>pickProfileImage(e,"banner")} hidden/>
         <div className="edit-avatar-options">
           <div className="edit-avatar-photo-wrap">
-            <Avatar profile={{...me,avatar_url:editAvatarPreview||me.avatar_url}} size="large"/>
-            <label className="edit-avatar-icon" title="Change profile photo" aria-label="Change profile photo"><ImagePlus size={17}/><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={e=>pickProfileImage(e,"avatar")} hidden/></label>
+            <Avatar profile={{...me,avatar_url:editAvatarPreview||(!removeAvatar?me.avatar_url:null)}} size="large"/>
+            <button type="button" className="edit-avatar-icon" title="Edit profile photo" aria-label="Edit profile photo" onClick={()=>setPhotoPicker(photoPicker==="avatar"?null:"avatar")}><ImagePlus size={17}/></button>
+            {photoPicker==="avatar"&&<div className="edit-photo-actions avatar-actions"><button type="button" onClick={()=>avatarLibraryRef.current?.click()}>Photo library</button><button type="button" onClick={()=>avatarCameraRef.current?.click()}>Camera</button><button type="button" className="remove" onClick={()=>{setEditAvatarFile(null);setEditAvatarPreview("");setRemoveAvatar(true);setPhotoPicker(null);}}>Remove</button></div>}
           </div>
-          <span className="edit-photo-hint">Tap the photo icon to update</span>
+          <span className="edit-photo-hint">Tap the camera icon to update</span>
         </div>
+        <input ref={avatarLibraryRef} type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={e=>pickProfileImage(e,"avatar")} hidden/>
+        <input ref={avatarCameraRef} type="file" accept="image/*" capture="user" onChange={e=>pickProfileImage(e,"avatar")} hidden/>
         <label>Name<input required maxLength={50} value={editName} onChange={e=>setEditName(e.target.value)}/></label>
         <label>Bio<textarea maxLength={160} rows={3} value={editBio} onChange={e=>setEditBio(e.target.value)}/></label>
         <label>Location (optional)<input maxLength={90} placeholder="City, country" value={editLocation} onChange={e=>setEditLocation(e.target.value)}/></label>
